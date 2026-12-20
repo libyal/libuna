@@ -39,6 +39,90 @@
 
 #if defined( __GNUC__ ) && !defined( LIBUNA_DLL_IMPORT )
 
+/* Tests the libuna_codepage_mac_thai_unicode_character_size_to_byte_stream function
+ * Returns 1 if successful or 0 if not
+ */
+int una_test_codepage_mac_thai_unicode_character_size_to_byte_stream(
+     void )
+{
+	libuna_error_t *error             = NULL;
+	size_t byte_stream_character_size = 0;
+	int result                        = 0;
+
+	/* Test regular cases
+	 */
+	byte_stream_character_size = 0;
+
+	result = libuna_codepage_mac_thai_unicode_character_size_to_byte_stream(
+	          0x00000041UL,
+	          &byte_stream_character_size,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	UNA_TEST_ASSERT_EQUAL_SIZE(
+	 "byte_stream_character_size",
+	 byte_stream_character_size,
+	 (size_t) 1 );
+
+	UNA_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	byte_stream_character_size = 0;
+
+	result = libuna_codepage_mac_thai_unicode_character_size_to_byte_stream(
+	          0x00000e31UL,
+	          &byte_stream_character_size,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	UNA_TEST_ASSERT_EQUAL_SIZE(
+	 "byte_stream_character_size",
+	 byte_stream_character_size,
+	 (size_t) 0 );
+
+	UNA_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error cases
+	 */
+	result = libuna_codepage_mac_thai_unicode_character_size_to_byte_stream(
+	          0x00000041UL,
+	          NULL,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
 /* Tests the libuna_codepage_mac_thai_copy_from_byte_stream function
  * Returns 1 if successful or 0 if not
  */
@@ -259,6 +343,36 @@ int una_test_codepage_mac_thai_copy_to_byte_stream(
 		 result,
 		 0 );
 	}
+	/* Test replacement case
+	 */
+	byte_stream_index = 0;
+
+	result = libuna_codepage_mac_thai_copy_to_byte_stream(
+	          0x0000ffffUL,
+	          byte_stream,
+	          16,
+	          &byte_stream_index,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	UNA_TEST_ASSERT_EQUAL_SIZE(
+	 "byte_stream_index",
+	 byte_stream_index,
+	 (size_t) 1 );
+
+	UNA_TEST_ASSERT_EQUAL_UINT8(
+	 "byte_stream[ 0 ]",
+	 byte_stream[ 0 ],
+	 0x1a );
+
+	UNA_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
 	/* Test error cases
 	 */
 	byte_stream_index = 0;
@@ -372,6 +486,10 @@ int main(
 #if defined( __GNUC__ ) && !defined( LIBUNA_DLL_IMPORT )
 
 	UNA_TEST_RUN(
+	 "libuna_codepage_mac_thai_unicode_character_size_to_byte_stream",
+	 una_test_codepage_mac_thai_unicode_character_size_to_byte_stream );
+
+	UNA_TEST_RUN(
 	 "libuna_codepage_mac_thai_copy_from_byte_stream",
 	 una_test_codepage_mac_thai_copy_from_byte_stream );
 
@@ -388,6 +506,6 @@ int main(
 on_error:
 	return( EXIT_FAILURE );
 
-#endif /* defined( __GNUC__ ) && !defined( LIBUNA_DLL_IMPORT ) */
+#endif
 }
 

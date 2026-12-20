@@ -23,6 +23,11 @@
 #include <types.h>
 
 #include "libuna_base64_stream.h"
+#include "libuna_codepage_iso_8859_10.h"
+#include "libuna_codepage_iso_8859_13.h"
+#include "libuna_codepage_iso_8859_14.h"
+#include "libuna_codepage_iso_8859_15.h"
+#include "libuna_codepage_iso_8859_16.h"
 #include "libuna_codepage_iso_8859_2.h"
 #include "libuna_codepage_iso_8859_3.h"
 #include "libuna_codepage_iso_8859_4.h"
@@ -31,11 +36,6 @@
 #include "libuna_codepage_iso_8859_7.h"
 #include "libuna_codepage_iso_8859_8.h"
 #include "libuna_codepage_iso_8859_9.h"
-#include "libuna_codepage_iso_8859_10.h"
-#include "libuna_codepage_iso_8859_13.h"
-#include "libuna_codepage_iso_8859_14.h"
-#include "libuna_codepage_iso_8859_15.h"
-#include "libuna_codepage_iso_8859_16.h"
 #include "libuna_codepage_koi8_r.h"
 #include "libuna_codepage_koi8_u.h"
 #include "libuna_codepage_mac_arabic.h"
@@ -56,11 +56,6 @@
 #include "libuna_codepage_mac_thai.h"
 #include "libuna_codepage_mac_turkish.h"
 #include "libuna_codepage_mac_ukrainian.h"
-#include "libuna_codepage_windows_874.h"
-#include "libuna_codepage_windows_932.h"
-#include "libuna_codepage_windows_936.h"
-#include "libuna_codepage_windows_949.h"
-#include "libuna_codepage_windows_950.h"
 #include "libuna_codepage_windows_1250.h"
 #include "libuna_codepage_windows_1251.h"
 #include "libuna_codepage_windows_1252.h"
@@ -70,11 +65,15 @@
 #include "libuna_codepage_windows_1256.h"
 #include "libuna_codepage_windows_1257.h"
 #include "libuna_codepage_windows_1258.h"
+#include "libuna_codepage_windows_874.h"
+#include "libuna_codepage_windows_932.h"
+#include "libuna_codepage_windows_936.h"
+#include "libuna_codepage_windows_949.h"
+#include "libuna_codepage_windows_950.h"
 #include "libuna_definitions.h"
 #include "libuna_libcerror.h"
 #include "libuna_types.h"
 #include "libuna_unicode_character.h"
-#include "libuna_unused.h"
 
 /* Valid directly encoded characters: A-Z, a-z, 0-9, '\', '(', ')', ',', '-', '.', '/', ':', '?'
  * Valid directly encoded whitespace: '\t', '\n', '\r', ' '
@@ -893,7 +892,7 @@ int libuna_unicode_character_copy_from_byte_stream(
 			 error,
 			 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 			 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-			"%s: unsupported codepage: %d.",
+			 "%s: unsupported codepage: %d.",
 			 function,
 			 codepage );
 
@@ -1083,35 +1082,38 @@ int libuna_unicode_character_copy_to_byte_stream(
 
 				byte_stream[ safe_byte_stream_index ] = libuna_codepage_iso_8859_3_unicode_to_byte_stream_base_0x0158[ unicode_character ];
 			}
-			else switch( unicode_character )
+			else
 			{
-				case 0x016c:
-					byte_stream[ safe_byte_stream_index ] = 0xdd;
-					break;
+				switch( unicode_character )
+				{
+					case 0x016c:
+						byte_stream[ safe_byte_stream_index ] = 0xdd;
+						break;
 
-				case 0x016d:
-					byte_stream[ safe_byte_stream_index ] = 0xfd;
-					break;
+					case 0x016d:
+						byte_stream[ safe_byte_stream_index ] = 0xfd;
+						break;
 
-				case 0x017b:
-					byte_stream[ safe_byte_stream_index ] = 0xaf;
-					break;
+					case 0x017b:
+						byte_stream[ safe_byte_stream_index ] = 0xaf;
+						break;
 
-				case 0x017c:
-					byte_stream[ safe_byte_stream_index ] = 0xbf;
-					break;
+					case 0x017c:
+						byte_stream[ safe_byte_stream_index ] = 0xbf;
+						break;
 
-				case 0x02d8:
-					byte_stream[ safe_byte_stream_index ] = 0xa2;
-					break;
+					case 0x02d8:
+						byte_stream[ safe_byte_stream_index ] = 0xa2;
+						break;
 
-				case 0x02d9:
-					byte_stream[ safe_byte_stream_index ] = 0xff;
-					break;
+					case 0x02d9:
+						byte_stream[ safe_byte_stream_index ] = 0xff;
+						break;
 
-				default:
-					byte_stream[ safe_byte_stream_index ] = 0x1a;
-					break;
+					default:
+						byte_stream[ safe_byte_stream_index ] = 0x1a;
+						break;
+				}
 			}
 			safe_byte_stream_index += 1;
 
@@ -1136,23 +1138,26 @@ int libuna_unicode_character_copy_to_byte_stream(
 
 				byte_stream[ safe_byte_stream_index ] = libuna_codepage_iso_8859_4_unicode_to_byte_stream_base_0x0160[ unicode_character ];
 			}
-			else switch( unicode_character )
+			else
 			{
-				case 0x02c7:
-					byte_stream[ safe_byte_stream_index ] = 0xb7;
-					break;
+				switch( unicode_character )
+				{
+					case 0x02c7:
+						byte_stream[ safe_byte_stream_index ] = 0xb7;
+						break;
 
-				case 0x02d9:
-					byte_stream[ safe_byte_stream_index ] = 0xff;
-					break;
+					case 0x02d9:
+						byte_stream[ safe_byte_stream_index ] = 0xff;
+						break;
 
-				case 0x02db:
-					byte_stream[ safe_byte_stream_index ] = 0xb2;
-					break;
+					case 0x02db:
+						byte_stream[ safe_byte_stream_index ] = 0xb2;
+						break;
 
-				default:
-					byte_stream[ safe_byte_stream_index ] = 0x1a;
-					break;
+					default:
+						byte_stream[ safe_byte_stream_index ] = 0x1a;
+						break;
+				}
 			}
 			safe_byte_stream_index += 1;
 
@@ -1170,23 +1175,26 @@ int libuna_unicode_character_copy_to_byte_stream(
 
 				byte_stream[ safe_byte_stream_index ] = libuna_codepage_iso_8859_5_unicode_to_byte_stream_base_0x0400[ unicode_character ];
 			}
-			else switch( unicode_character )
+			else
 			{
-				case 0x00a7:
-					byte_stream[ safe_byte_stream_index ] = 0xfd;
-					break;
+				switch( unicode_character )
+				{
+					case 0x00a7:
+						byte_stream[ safe_byte_stream_index ] = 0xfd;
+						break;
 
-				case 0x00ad:
-					byte_stream[ safe_byte_stream_index ] = 0xad;
-					break;
+					case 0x00ad:
+						byte_stream[ safe_byte_stream_index ] = 0xad;
+						break;
 
-				case 0x2116:
-					byte_stream[ safe_byte_stream_index ] = 0xf0;
-					break;
+					case 0x2116:
+						byte_stream[ safe_byte_stream_index ] = 0xf0;
+						break;
 
-				default:
-					byte_stream[ safe_byte_stream_index ] = 0x1a;
-					break;
+					default:
+						byte_stream[ safe_byte_stream_index ] = 0x1a;
+						break;
+				}
 			}
 			safe_byte_stream_index += 1;
 
@@ -1204,23 +1212,26 @@ int libuna_unicode_character_copy_to_byte_stream(
 
 				byte_stream[ safe_byte_stream_index ] = libuna_codepage_iso_8859_6_unicode_to_byte_stream_base_0x0618[ unicode_character ];
 			}
-			else switch( unicode_character )
+			else
 			{
-				case 0x00a4:
-					byte_stream[ safe_byte_stream_index ] = 0xa4;
-					break;
+				switch( unicode_character )
+				{
+					case 0x00a4:
+						byte_stream[ safe_byte_stream_index ] = 0xa4;
+						break;
 
-				case 0x00ad:
-					byte_stream[ safe_byte_stream_index ] = 0xad;
-					break;
+					case 0x00ad:
+						byte_stream[ safe_byte_stream_index ] = 0xad;
+						break;
 
-				case 0x060c:
-					byte_stream[ safe_byte_stream_index ] = 0xac;
-					break;
+					case 0x060c:
+						byte_stream[ safe_byte_stream_index ] = 0xac;
+						break;
 
-				default:
-					byte_stream[ safe_byte_stream_index ] = 0x1a;
-					break;
+					default:
+						byte_stream[ safe_byte_stream_index ] = 0x1a;
+						break;
+				}
 			}
 			safe_byte_stream_index += 1;
 
@@ -1245,43 +1256,46 @@ int libuna_unicode_character_copy_to_byte_stream(
 
 				byte_stream[ safe_byte_stream_index ] = libuna_codepage_iso_8859_7_unicode_to_byte_stream_base_0x0380[ unicode_character ];
 			}
-			else switch( unicode_character )
+			else
 			{
-				case 0x00bb:
-					byte_stream[ safe_byte_stream_index ] = 0xbb;
-					break;
+				switch( unicode_character )
+				{
+					case 0x00bb:
+						byte_stream[ safe_byte_stream_index ] = 0xbb;
+						break;
 
-				case 0x00bd:
-					byte_stream[ safe_byte_stream_index ] = 0xbd;
-					break;
+					case 0x00bd:
+						byte_stream[ safe_byte_stream_index ] = 0xbd;
+						break;
 
-				case 0x037a:
-					byte_stream[ safe_byte_stream_index ] = 0xaa;
-					break;
+					case 0x037a:
+						byte_stream[ safe_byte_stream_index ] = 0xaa;
+						break;
 
-				case 0x2015:
-					byte_stream[ safe_byte_stream_index ] = 0xaf;
-					break;
+					case 0x2015:
+						byte_stream[ safe_byte_stream_index ] = 0xaf;
+						break;
 
-				case 0x2018:
-					byte_stream[ safe_byte_stream_index ] = 0xa1;
-					break;
+					case 0x2018:
+						byte_stream[ safe_byte_stream_index ] = 0xa1;
+						break;
 
-				case 0x2019:
-					byte_stream[ safe_byte_stream_index ] = 0xa2;
-					break;
+					case 0x2019:
+						byte_stream[ safe_byte_stream_index ] = 0xa2;
+						break;
 
-				case 0x20ac:
-					byte_stream[ safe_byte_stream_index ] = 0xa4;
-					break;
+					case 0x20ac:
+						byte_stream[ safe_byte_stream_index ] = 0xa4;
+						break;
 
-				case 0x20af:
-					byte_stream[ safe_byte_stream_index ] = 0xa5;
-					break;
+					case 0x20af:
+						byte_stream[ safe_byte_stream_index ] = 0xa5;
+						break;
 
-				default:
-					byte_stream[ safe_byte_stream_index ] = 0x1a;
-					break;
+					default:
+						byte_stream[ safe_byte_stream_index ] = 0x1a;
+						break;
+				}
 			}
 			safe_byte_stream_index += 1;
 
@@ -1306,31 +1320,34 @@ int libuna_unicode_character_copy_to_byte_stream(
 
 				byte_stream[ safe_byte_stream_index ] = libuna_codepage_iso_8859_8_unicode_to_byte_stream_base_0x05d0[ unicode_character ];
 			}
-			else switch( unicode_character )
+			else
 			{
-				case 0x00d7:
-					byte_stream[ safe_byte_stream_index ] = 0xaa;
-					break;
+				switch( unicode_character )
+				{
+					case 0x00d7:
+						byte_stream[ safe_byte_stream_index ] = 0xaa;
+						break;
 
-				case 0x00f7:
-					byte_stream[ safe_byte_stream_index ] = 0xba;
-					break;
+					case 0x00f7:
+						byte_stream[ safe_byte_stream_index ] = 0xba;
+						break;
 
-				case 0x200e:
-					byte_stream[ safe_byte_stream_index ] = 0xfd;
-					break;
+					case 0x200e:
+						byte_stream[ safe_byte_stream_index ] = 0xfd;
+						break;
 
-				case 0x200f:
-					byte_stream[ safe_byte_stream_index ] = 0xfe;
-					break;
+					case 0x200f:
+						byte_stream[ safe_byte_stream_index ] = 0xfe;
+						break;
 
-				case 0x2017:
-					byte_stream[ safe_byte_stream_index ] = 0xdf;
-					break;
+					case 0x2017:
+						byte_stream[ safe_byte_stream_index ] = 0xdf;
+						break;
 
-				default:
-					byte_stream[ safe_byte_stream_index ] = 0x1a;
-					break;
+					default:
+						byte_stream[ safe_byte_stream_index ] = 0x1a;
+						break;
+				}
 			}
 			safe_byte_stream_index += 1;
 
@@ -1348,35 +1365,38 @@ int libuna_unicode_character_copy_to_byte_stream(
 
 				byte_stream[ safe_byte_stream_index ] = libuna_codepage_iso_8859_9_unicode_to_byte_stream_base_0x00d0[ unicode_character ];
 			}
-			else switch( unicode_character )
+			else
 			{
-				case 0x011e:
-					byte_stream[ safe_byte_stream_index ] = 0xd0;
-					break;
+				switch( unicode_character )
+				{
+					case 0x011e:
+						byte_stream[ safe_byte_stream_index ] = 0xd0;
+						break;
 
-				case 0x011f:
-					byte_stream[ safe_byte_stream_index ] = 0xf0;
-					break;
+					case 0x011f:
+						byte_stream[ safe_byte_stream_index ] = 0xf0;
+						break;
 
-				case 0x0130:
-					byte_stream[ safe_byte_stream_index ] = 0xdd;
-					break;
+					case 0x0130:
+						byte_stream[ safe_byte_stream_index ] = 0xdd;
+						break;
 
-				case 0x0131:
-					byte_stream[ safe_byte_stream_index ] = 0xfd;
-					break;
+					case 0x0131:
+						byte_stream[ safe_byte_stream_index ] = 0xfd;
+						break;
 
-				case 0x015e:
-					byte_stream[ safe_byte_stream_index ] = 0xde;
-					break;
+					case 0x015e:
+						byte_stream[ safe_byte_stream_index ] = 0xde;
+						break;
 
-				case 0x015f:
-					byte_stream[ safe_byte_stream_index ] = 0xfe;
-					break;
+					case 0x015f:
+						byte_stream[ safe_byte_stream_index ] = 0xfe;
+						break;
 
-				default:
-					byte_stream[ safe_byte_stream_index ] = 0x1a;
-					break;
+					default:
+						byte_stream[ safe_byte_stream_index ] = 0x1a;
+						break;
+				}
 			}
 			safe_byte_stream_index += 1;
 
@@ -1401,47 +1421,50 @@ int libuna_unicode_character_copy_to_byte_stream(
 
 				byte_stream[ safe_byte_stream_index ] = libuna_codepage_iso_8859_10_unicode_to_byte_stream_base_0x0160[ unicode_character ];
 			}
-			else switch( unicode_character )
+			else
 			{
-				case 0x00a7:
-					byte_stream[ safe_byte_stream_index ] = 0xa7;
-					break;
+				switch( unicode_character )
+				{
+					case 0x00a7:
+						byte_stream[ safe_byte_stream_index ] = 0xa7;
+						break;
 
-				case 0x00ad:
-					byte_stream[ safe_byte_stream_index ] = 0xad;
-					break;
+					case 0x00ad:
+						byte_stream[ safe_byte_stream_index ] = 0xad;
+						break;
 
-				case 0x00b0:
-					byte_stream[ safe_byte_stream_index ] = 0xb0;
-					break;
+					case 0x00b0:
+						byte_stream[ safe_byte_stream_index ] = 0xb0;
+						break;
 
-				case 0x00b7:
-					byte_stream[ safe_byte_stream_index ] = 0xb7;
-					break;
+					case 0x00b7:
+						byte_stream[ safe_byte_stream_index ] = 0xb7;
+						break;
 
-				case 0x0172:
-					byte_stream[ safe_byte_stream_index ] = 0xd9;
-					break;
+					case 0x0172:
+						byte_stream[ safe_byte_stream_index ] = 0xd9;
+						break;
 
-				case 0x0173:
-					byte_stream[ safe_byte_stream_index ] = 0xf9;
-					break;
+					case 0x0173:
+						byte_stream[ safe_byte_stream_index ] = 0xf9;
+						break;
 
-				case 0x017d:
-					byte_stream[ safe_byte_stream_index ] = 0xac;
-					break;
+					case 0x017d:
+						byte_stream[ safe_byte_stream_index ] = 0xac;
+						break;
 
-				case 0x017e:
-					byte_stream[ safe_byte_stream_index ] = 0xbc;
-					break;
+					case 0x017e:
+						byte_stream[ safe_byte_stream_index ] = 0xbc;
+						break;
 
-				case 0x2015:
-					byte_stream[ safe_byte_stream_index ] = 0xbd;
-					break;
+					case 0x2015:
+						byte_stream[ safe_byte_stream_index ] = 0xbd;
+						break;
 
-				default:
-					byte_stream[ safe_byte_stream_index ] = 0x1a;
-					break;
+					default:
+						byte_stream[ safe_byte_stream_index ] = 0x1a;
+						break;
+				}
 			}
 			safe_byte_stream_index += 1;
 
@@ -1523,119 +1546,122 @@ int libuna_unicode_character_copy_to_byte_stream(
 
 				byte_stream[ safe_byte_stream_index ] = libuna_codepage_iso_8859_14_unicode_to_byte_stream_base_0x1e80[ unicode_character ];
 			}
-			else switch( unicode_character )
+			else
 			{
-				case 0x00a3:
-					byte_stream[ safe_byte_stream_index ] = 0xa3;
-					break;
+				switch( unicode_character )
+				{
+					case 0x00a3:
+						byte_stream[ safe_byte_stream_index ] = 0xa3;
+						break;
 
-				case 0x00a7:
-					byte_stream[ safe_byte_stream_index ] = 0xa7;
-					break;
+					case 0x00a7:
+						byte_stream[ safe_byte_stream_index ] = 0xa7;
+						break;
 
-				case 0x00a9:
-					byte_stream[ safe_byte_stream_index ] = 0xa9;
-					break;
+					case 0x00a9:
+						byte_stream[ safe_byte_stream_index ] = 0xa9;
+						break;
 
-				case 0x00ad:
-					byte_stream[ safe_byte_stream_index ] = 0xad;
-					break;
+					case 0x00ad:
+						byte_stream[ safe_byte_stream_index ] = 0xad;
+						break;
 
-				case 0x00ae:
-					byte_stream[ safe_byte_stream_index ] = 0xae;
-					break;
+					case 0x00ae:
+						byte_stream[ safe_byte_stream_index ] = 0xae;
+						break;
 
-				case 0x00b6:
-					byte_stream[ safe_byte_stream_index ] = 0xb6;
-					break;
+					case 0x00b6:
+						byte_stream[ safe_byte_stream_index ] = 0xb6;
+						break;
 
-				case 0x010a:
-					byte_stream[ safe_byte_stream_index ] = 0xa4;
-					break;
+					case 0x010a:
+						byte_stream[ safe_byte_stream_index ] = 0xa4;
+						break;
 
-				case 0x010b:
-					byte_stream[ safe_byte_stream_index ] = 0xa5;
-					break;
+					case 0x010b:
+						byte_stream[ safe_byte_stream_index ] = 0xa5;
+						break;
 
-				case 0x0120:
-					byte_stream[ safe_byte_stream_index ] = 0xb2;
-					break;
+					case 0x0120:
+						byte_stream[ safe_byte_stream_index ] = 0xb2;
+						break;
 
-				case 0x0121:
-					byte_stream[ safe_byte_stream_index ] = 0xb3;
-					break;
+					case 0x0121:
+						byte_stream[ safe_byte_stream_index ] = 0xb3;
+						break;
 
-				case 0x0178:
-					byte_stream[ safe_byte_stream_index ] = 0xaf;
-					break;
+					case 0x0178:
+						byte_stream[ safe_byte_stream_index ] = 0xaf;
+						break;
 
-				case 0x1e02:
-					byte_stream[ safe_byte_stream_index ] = 0xa1;
-					break;
+					case 0x1e02:
+						byte_stream[ safe_byte_stream_index ] = 0xa1;
+						break;
 
-				case 0x1e03:
-					byte_stream[ safe_byte_stream_index ] = 0xa2;
-					break;
+					case 0x1e03:
+						byte_stream[ safe_byte_stream_index ] = 0xa2;
+						break;
 
-				case 0x1e0a:
-					byte_stream[ safe_byte_stream_index ] = 0xa6;
-					break;
+					case 0x1e0a:
+						byte_stream[ safe_byte_stream_index ] = 0xa6;
+						break;
 
-				case 0x1e0b:
-					byte_stream[ safe_byte_stream_index ] = 0xab;
-					break;
+					case 0x1e0b:
+						byte_stream[ safe_byte_stream_index ] = 0xab;
+						break;
 
-				case 0x1e1e:
-					byte_stream[ safe_byte_stream_index ] = 0xb0;
-					break;
+					case 0x1e1e:
+						byte_stream[ safe_byte_stream_index ] = 0xb0;
+						break;
 
-				case 0x1e1f:
-					byte_stream[ safe_byte_stream_index ] = 0xb1;
-					break;
+					case 0x1e1f:
+						byte_stream[ safe_byte_stream_index ] = 0xb1;
+						break;
 
-				case 0x1e40:
-					byte_stream[ safe_byte_stream_index ] = 0xb4;
-					break;
+					case 0x1e40:
+						byte_stream[ safe_byte_stream_index ] = 0xb4;
+						break;
 
-				case 0x1e41:
-					byte_stream[ safe_byte_stream_index ] = 0xb5;
-					break;
+					case 0x1e41:
+						byte_stream[ safe_byte_stream_index ] = 0xb5;
+						break;
 
-				case 0x1e56:
-					byte_stream[ safe_byte_stream_index ] = 0xb7;
-					break;
+					case 0x1e56:
+						byte_stream[ safe_byte_stream_index ] = 0xb7;
+						break;
 
-				case 0x1e57:
-					byte_stream[ safe_byte_stream_index ] = 0xb9;
-					break;
+					case 0x1e57:
+						byte_stream[ safe_byte_stream_index ] = 0xb9;
+						break;
 
-				case 0x1e60:
-					byte_stream[ safe_byte_stream_index ] = 0xbb;
-					break;
+					case 0x1e60:
+						byte_stream[ safe_byte_stream_index ] = 0xbb;
+						break;
 
-				case 0x1e61:
-					byte_stream[ safe_byte_stream_index ] = 0xbf;
-					break;
+					case 0x1e61:
+						byte_stream[ safe_byte_stream_index ] = 0xbf;
+						break;
 
-				case 0x1e6a:
-					byte_stream[ safe_byte_stream_index ] = 0xd7;
-					break;
+					case 0x1e6a:
+						byte_stream[ safe_byte_stream_index ] = 0xd7;
+						break;
 
-				case 0x1e6b:
-					byte_stream[ safe_byte_stream_index ] = 0xf7;
-					break;
+					case 0x1e6b:
+						byte_stream[ safe_byte_stream_index ] = 0xf7;
+						break;
 
-				case 0x1ef2:
-					byte_stream[ safe_byte_stream_index ] = 0xac;
-					break;
+					case 0x1ef2:
+						byte_stream[ safe_byte_stream_index ] = 0xac;
+						break;
 
-				case 0x1ef3:
-					byte_stream[ safe_byte_stream_index ] = 0xbc;
-					break;
+					case 0x1ef3:
+						byte_stream[ safe_byte_stream_index ] = 0xbc;
+						break;
 
-				default:
-					byte_stream[ safe_byte_stream_index ] = 0x1a;
-					break;
+					default:
+						byte_stream[ safe_byte_stream_index ] = 0x1a;
+						break;
+				}
 			}
 			safe_byte_stream_index += 1;
 
@@ -1657,43 +1683,46 @@ int libuna_unicode_character_copy_to_byte_stream(
 			{
 				byte_stream[ safe_byte_stream_index ] = (uint8_t) unicode_character;
 			}
-			else switch( unicode_character )
+			else
 			{
-				case 0x0152:
-					byte_stream[ safe_byte_stream_index ] = 0xbc;
-					break;
+				switch( unicode_character )
+				{
+					case 0x0152:
+						byte_stream[ safe_byte_stream_index ] = 0xbc;
+						break;
 
-				case 0x0153:
-					byte_stream[ safe_byte_stream_index ] = 0xbd;
-					break;
+					case 0x0153:
+						byte_stream[ safe_byte_stream_index ] = 0xbd;
+						break;
 
-				case 0x0160:
-					byte_stream[ safe_byte_stream_index ] = 0xa6;
-					break;
+					case 0x0160:
+						byte_stream[ safe_byte_stream_index ] = 0xa6;
+						break;
 
-				case 0x0161:
-					byte_stream[ safe_byte_stream_index ] = 0xa8;
-					break;
+					case 0x0161:
+						byte_stream[ safe_byte_stream_index ] = 0xa8;
+						break;
 
-				case 0x0178:
-					byte_stream[ safe_byte_stream_index ] = 0xbe;
-					break;
+					case 0x0178:
+						byte_stream[ safe_byte_stream_index ] = 0xbe;
+						break;
 
-				case 0x017d:
-					byte_stream[ safe_byte_stream_index ] = 0xb4;
-					break;
+					case 0x017d:
+						byte_stream[ safe_byte_stream_index ] = 0xb4;
+						break;
 
-				case 0x017e:
-					byte_stream[ safe_byte_stream_index ] = 0xb8;
-					break;
+					case 0x017e:
+						byte_stream[ safe_byte_stream_index ] = 0xb8;
+						break;
 
-				case 0x20ac:
-					byte_stream[ safe_byte_stream_index ] = 0xa4;
-					break;
+					case 0x20ac:
+						byte_stream[ safe_byte_stream_index ] = 0xa4;
+						break;
 
-				default:
-					byte_stream[ safe_byte_stream_index ] = 0x1a;
-					break;
+					default:
+						byte_stream[ safe_byte_stream_index ] = 0x1a;
+						break;
+				}
 			}
 			safe_byte_stream_index += 1;
 
@@ -1739,75 +1768,78 @@ int libuna_unicode_character_copy_to_byte_stream(
 
 				byte_stream[ safe_byte_stream_index ] = libuna_codepage_iso_8859_16_unicode_to_byte_stream_base_0x0218[ unicode_character ];
 			}
-			else switch( unicode_character )
+			else
 			{
-				case 0x00a7:
-					byte_stream[ safe_byte_stream_index ] = 0xa7;
-					break;
+				switch( unicode_character )
+				{
+					case 0x00a7:
+						byte_stream[ safe_byte_stream_index ] = 0xa7;
+						break;
 
-				case 0x010c:
-					byte_stream[ safe_byte_stream_index ] = 0xb2;
-					break;
+					case 0x010c:
+						byte_stream[ safe_byte_stream_index ] = 0xb2;
+						break;
 
-				case 0x010d:
-					byte_stream[ safe_byte_stream_index ] = 0xb9;
-					break;
+					case 0x010d:
+						byte_stream[ safe_byte_stream_index ] = 0xb9;
+						break;
 
-				case 0x0110:
-					byte_stream[ safe_byte_stream_index ] = 0xd0;
-					break;
+					case 0x0110:
+						byte_stream[ safe_byte_stream_index ] = 0xd0;
+						break;
 
-				case 0x0111:
-					byte_stream[ safe_byte_stream_index ] = 0xf0;
-					break;
+					case 0x0111:
+						byte_stream[ safe_byte_stream_index ] = 0xf0;
+						break;
 
-				case 0x0118:
-					byte_stream[ safe_byte_stream_index ] = 0xdd;
-					break;
+					case 0x0118:
+						byte_stream[ safe_byte_stream_index ] = 0xdd;
+						break;
 
-				case 0x0119:
-					byte_stream[ safe_byte_stream_index ] = 0xfd;
-					break;
+					case 0x0119:
+						byte_stream[ safe_byte_stream_index ] = 0xfd;
+						break;
 
-				case 0x015a:
-					byte_stream[ safe_byte_stream_index ] = 0xd7;
-					break;
+					case 0x015a:
+						byte_stream[ safe_byte_stream_index ] = 0xd7;
+						break;
 
-				case 0x015b:
-					byte_stream[ safe_byte_stream_index ] = 0xf7;
-					break;
+					case 0x015b:
+						byte_stream[ safe_byte_stream_index ] = 0xf7;
+						break;
 
-				case 0x0160:
-					byte_stream[ safe_byte_stream_index ] = 0xa6;
-					break;
+					case 0x0160:
+						byte_stream[ safe_byte_stream_index ] = 0xa6;
+						break;
 
-				case 0x0161:
-					byte_stream[ safe_byte_stream_index ] = 0xa8;
-					break;
+					case 0x0161:
+						byte_stream[ safe_byte_stream_index ] = 0xa8;
+						break;
 
-				case 0x0170:
-					byte_stream[ safe_byte_stream_index ] = 0xd8;
-					break;
+					case 0x0170:
+						byte_stream[ safe_byte_stream_index ] = 0xd8;
+						break;
 
-				case 0x0171:
-					byte_stream[ safe_byte_stream_index ] = 0xf8;
-					break;
+					case 0x0171:
+						byte_stream[ safe_byte_stream_index ] = 0xf8;
+						break;
 
-				case 0x201d:
-					byte_stream[ safe_byte_stream_index ] = 0xb5;
-					break;
+					case 0x201d:
+						byte_stream[ safe_byte_stream_index ] = 0xb5;
+						break;
 
-				case 0x201e:
-					byte_stream[ safe_byte_stream_index ] = 0xa5;
-					break;
+					case 0x201e:
+						byte_stream[ safe_byte_stream_index ] = 0xa5;
+						break;
 
-				case 0x20ac:
-					byte_stream[ safe_byte_stream_index ] = 0xa4;
-					break;
+					case 0x20ac:
+						byte_stream[ safe_byte_stream_index ] = 0xa4;
+						break;
 
-				default:
-					byte_stream[ safe_byte_stream_index ] = 0x1a;
-					break;
+					default:
+						byte_stream[ safe_byte_stream_index ] = 0x1a;
+						break;
+				}
 			}
 			safe_byte_stream_index += 1;
 
@@ -2124,9 +2156,9 @@ int libuna_unicode_character_copy_to_byte_stream(
 			 error,
 			 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 			 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-			"%s: unsupported codepage: %d.",
+			 "%s: unsupported codepage: %d.",
 			 function,
-		         codepage );
+			 codepage );
 
 			return( -1 );
 	}
@@ -2428,8 +2460,6 @@ int libuna_unicode_character_size_to_ucs4(
      libcerror_error_t **error )
 {
 	static char *function = "libuna_unicode_character_size_to_ucs4";
-
-	LIBUNA_UNREFERENCED_PARAMETER( unicode_character )
 
 	if( ucs4_character_size == NULL )
 	{
@@ -2735,6 +2765,28 @@ int libuna_unicode_character_size_to_utf7_stream(
 			number_of_bytes = ( safe_utf7_stream_base64_data >> 24 ) & 0x03;
 			current_byte    = ( safe_utf7_stream_base64_data >> 28 ) & 0x03;
 
+			if( number_of_bytes > 2 )
+			{
+				libcerror_error_set(
+				 error,
+				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+				 LIBCERROR_RUNTIME_ERROR_VALUE_OUT_OF_BOUNDS,
+				 "%s: invalid number of bytes value out of bounds.",
+				 function );
+
+				return( -1 );
+			}
+			if( current_byte != number_of_bytes )
+			{
+				libcerror_error_set(
+				 error,
+				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+				 LIBCERROR_RUNTIME_ERROR_VALUE_OUT_OF_BOUNDS,
+				 "%s: invalid current byte index value out of bounds.",
+				 function );
+
+				return( -1 );
+			}
 			if( number_of_bytes > 0 )
 			{
 				if( safe_utf7_stream_character_size < (size_t) ( number_of_bytes + 1 ) )
@@ -2775,54 +2827,46 @@ int libuna_unicode_character_size_to_utf7_stream(
 
 			utf16_surrogate = (libuna_utf16_character_t) ( ( unicode_character >> 10 ) + LIBUNA_UNICODE_SURROGATE_HIGH_RANGE_START );
 
-			byte_bit_shift   = 16 - ( current_byte * 8 );
+			byte_bit_shift   = 16 - ( number_of_bytes * 8 );
 			base64_triplet  += (uint32_t) ( ( utf16_surrogate >> 8 ) & 0xff ) << byte_bit_shift;
-			current_byte    += 1;
 			number_of_bytes += 1;
 
 			if( number_of_bytes == 3 )
 			{
 				safe_utf7_stream_character_size += 4;
 				number_of_bytes                  = 0;
-				current_byte                     = 0;
 				base64_triplet                   = 0;
 			}
-			byte_bit_shift   = 16 - ( current_byte * 8 );
+			byte_bit_shift   = 16 - ( number_of_bytes * 8 );
 			base64_triplet  += (uint32_t) ( utf16_surrogate & 0xff ) << byte_bit_shift;
-			current_byte    += 1;
 			number_of_bytes += 1;
 
 			if( number_of_bytes == 3 )
 			{
 				safe_utf7_stream_character_size += 4;
 				number_of_bytes                  = 0;
-				current_byte                     = 0;
 				base64_triplet                   = 0;
 			}
 			unicode_character = (libuna_utf16_character_t) ( ( unicode_character & 0x03ff ) + LIBUNA_UNICODE_SURROGATE_LOW_RANGE_START );
 		}
-		byte_bit_shift   = 16 - ( current_byte * 8 );
+		byte_bit_shift   = 16 - ( number_of_bytes * 8 );
 		base64_triplet  += (uint32_t) ( ( unicode_character >> 8 ) & 0xff ) << byte_bit_shift;
-		current_byte    += 1;
 		number_of_bytes += 1;
 
 		if( number_of_bytes == 3 )
 		{
 			safe_utf7_stream_character_size += 4;
 			number_of_bytes                  = 0;
-			current_byte                     = 0;
 			base64_triplet                   = 0;
 		}
-		byte_bit_shift   = 16 - ( current_byte * 8 );
+		byte_bit_shift   = 16 - ( number_of_bytes * 8 );
 		base64_triplet  += (uint32_t) ( unicode_character & 0xff ) << byte_bit_shift;
-		current_byte    += 1;
 		number_of_bytes += 1;
 
 		if( number_of_bytes == 3 )
 		{
 			safe_utf7_stream_character_size += 4;
 			number_of_bytes                  = 0;
-			current_byte                     = 0;
 			base64_triplet                   = 0;
 		}
 		/* Terminate the base64 encoded characters
@@ -2836,7 +2880,7 @@ int libuna_unicode_character_size_to_utf7_stream(
 	if( ( safe_utf7_stream_base64_data & LIBUNA_UTF7_IS_BASE64_ENCODED ) != 0 )
 	{
 		safe_utf7_stream_base64_data  = LIBUNA_UTF7_IS_BASE64_ENCODED;
-		safe_utf7_stream_base64_data |= (uint32_t) current_byte << 28;
+		safe_utf7_stream_base64_data |= (uint32_t) number_of_bytes << 28;
 		safe_utf7_stream_base64_data |= (uint32_t) number_of_bytes << 24;
 		safe_utf7_stream_base64_data |= base64_triplet & 0x00ffffff;
 	}
@@ -3511,11 +3555,55 @@ int libuna_unicode_character_copy_to_utf7_stream(
 			number_of_bytes = ( safe_utf7_stream_base64_data >> 24 ) & 0x03;
 			current_byte    = ( safe_utf7_stream_base64_data >> 28 ) & 0x03;
 
+			if( number_of_bytes > 2 )
+			{
+				libcerror_error_set(
+				 error,
+				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+				 LIBCERROR_RUNTIME_ERROR_VALUE_OUT_OF_BOUNDS,
+				 "%s: invalid number of bytes value out of bounds.",
+				 function );
+
+				return( -1 );
+			}
+			if( current_byte != number_of_bytes )
+			{
+				libcerror_error_set(
+				 error,
+				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+				 LIBCERROR_RUNTIME_ERROR_VALUE_OUT_OF_BOUNDS,
+				 "%s: invalid current byte index value out of bounds.",
+				 function );
+
+				return( -1 );
+			}
 			if( number_of_bytes > 0 )
 			{
+				if( safe_utf7_stream_index < (size_t) ( number_of_bytes + 1 ) )
+				{
+					libcerror_error_set(
+					 error,
+					 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+					 LIBCERROR_RUNTIME_ERROR_VALUE_OUT_OF_BOUNDS,
+					 "%s: invalid UTF-7 stream index value out of bounds.",
+					 function );
+
+					return( -1 );
+				}
 				/* Correct the index for the last partial base64 stream
 				 */
 				safe_utf7_stream_index -= number_of_bytes + 1;
+			}
+			if( safe_utf7_stream_index < 1 )
+			{
+				libcerror_error_set(
+				 error,
+				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+				 LIBCERROR_RUNTIME_ERROR_VALUE_OUT_OF_BOUNDS,
+				 "%s: invalid UTF-7 stream index value out of bounds.",
+				 function );
+
+				return( -1 );
 			}
 			/* Correct the index for the base64 stream termination character
 			 */
@@ -3530,9 +3618,8 @@ int libuna_unicode_character_copy_to_utf7_stream(
 			utf16_surrogate = (libuna_utf16_character_t) ( ( unicode_character >> 10 )
 			                + LIBUNA_UNICODE_SURROGATE_HIGH_RANGE_START );
 
-			byte_bit_shift   = 16 - ( current_byte * 8 );
+			byte_bit_shift   = 16 - ( number_of_bytes * 8 );
 			base64_triplet  += (uint32_t) ( ( utf16_surrogate >> 8 ) & 0xff ) << byte_bit_shift;
-			current_byte    += 1;
 			number_of_bytes += 1;
 
 			if( number_of_bytes == 3 )
@@ -3556,12 +3643,10 @@ int libuna_unicode_character_copy_to_utf7_stream(
 					return( -1 );
 				}
 				number_of_bytes = 0;
-				current_byte    = 0;
 				base64_triplet  = 0;
 			}
-			byte_bit_shift   = 16 - ( current_byte * 8 );
+			byte_bit_shift   = 16 - ( number_of_bytes * 8 );
 			base64_triplet  += (uint32_t) ( utf16_surrogate & 0xff ) << byte_bit_shift;
-			current_byte    += 1;
 			number_of_bytes += 1;
 
 			if( number_of_bytes == 3 )
@@ -3585,15 +3670,13 @@ int libuna_unicode_character_copy_to_utf7_stream(
 					return( -1 );
 				}
 				number_of_bytes = 0;
-				current_byte    = 0;
 				base64_triplet  = 0;
 			}
 			unicode_character = (libuna_utf16_character_t) ( ( unicode_character & 0x03ff )
 			                  + LIBUNA_UNICODE_SURROGATE_LOW_RANGE_START );
 		}
-		byte_bit_shift   = 16 - ( current_byte * 8 );
+		byte_bit_shift   = 16 - ( number_of_bytes * 8 );
 		base64_triplet  += (uint32_t) ( ( unicode_character >> 8 ) & 0xff ) << byte_bit_shift;
-		current_byte    += 1;
 		number_of_bytes += 1;
 
 		if( number_of_bytes == 3 )
@@ -3617,12 +3700,10 @@ int libuna_unicode_character_copy_to_utf7_stream(
 				return( -1 );
 			}
 			number_of_bytes = 0;
-			current_byte    = 0;
 			base64_triplet  = 0;
 		}
-		byte_bit_shift   = 16 - ( current_byte * 8 );
+		byte_bit_shift   = 16 - ( number_of_bytes * 8 );
 		base64_triplet  += (uint32_t) ( unicode_character & 0xff ) << byte_bit_shift;
-		current_byte    += 1;
 		number_of_bytes += 1;
 
 		if( number_of_bytes == 3 )
@@ -3646,7 +3727,6 @@ int libuna_unicode_character_copy_to_utf7_stream(
 				return( -1 );
 			}
 			number_of_bytes = 0;
-			current_byte    = 0;
 			base64_triplet  = 0;
 		}
 		/* Terminate the base64 encoded characters
@@ -3688,7 +3768,7 @@ int libuna_unicode_character_copy_to_utf7_stream(
 	if( ( safe_utf7_stream_base64_data & LIBUNA_UTF7_IS_BASE64_ENCODED ) != 0 )
 	{
 		safe_utf7_stream_base64_data  = LIBUNA_UTF7_IS_BASE64_ENCODED;
-		safe_utf7_stream_base64_data |= (uint32_t) current_byte << 28;
+		safe_utf7_stream_base64_data |= (uint32_t) number_of_bytes << 28;
 		safe_utf7_stream_base64_data |= (uint32_t) number_of_bytes << 24;
 		safe_utf7_stream_base64_data |= base64_triplet & 0x00ffffff;
 	}
@@ -5380,8 +5460,6 @@ int libuna_unicode_character_size_to_utf32(
      libcerror_error_t **error )
 {
 	static char *function = "libuna_unicode_character_size_to_utf32";
-
-	LIBUNA_UNREFERENCED_PARAMETER( unicode_character )
 
 	if( utf32_character_size == NULL )
 	{

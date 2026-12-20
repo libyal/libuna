@@ -340,13 +340,20 @@ enum LIBUNA_BASE64_VARIANTS
 	LIBUNA_BASE64_VARIANT_CHARACTER_LIMIT_64		= 0x00000040UL,
 	LIBUNA_BASE64_VARIANT_CHARACTER_LIMIT_76		= 0x0000004cUL,
 
-	/* No padding */
+	/* No padding
+	 */
 	LIBUNA_BASE64_VARIANT_PADDING_NONE			= 0x01000000UL,
-	/* Padding is optional */
+
+	/* Padding is optional
+	 */
 	LIBUNA_BASE64_VARIANT_PADDING_OPTIONAL			= 0x02000000UL,
-	/* Padding is required */
+
+	/* Padding is required
+	 */
 	LIBUNA_BASE64_VARIANT_PADDING_REQUIRED			= 0x03000000UL,
-	/* Invalid base64 characters are considered padding */
+
+	/* Invalid base64 characters are considered padding
+	 */
 	LIBUNA_BASE64_VARIANT_PADDING_INVALID			= 0x04000000UL,
 
 	LIBUNA_BASE64_VARIANT_ENCODING_UTF16_BIG_ENDIAN		= 0x10000000UL,

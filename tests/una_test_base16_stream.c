@@ -131,7 +131,7 @@ int una_test_base16_character_copy_from_base16_stream(
 	          &base16_character,
 	          una_test_base16_stream_lower_case_base16_stream,
 	          LIBUNA_BASE16_VARIANT_ENCODING_BYTE_STREAM,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -153,7 +153,7 @@ int una_test_base16_character_copy_from_base16_stream(
 	          &base16_character,
 	          una_test_base16_stream_utf16be_lower_case_base16_stream,
 	          LIBUNA_BASE16_VARIANT_ENCODING_UTF16_BIG_ENDIAN,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -175,7 +175,7 @@ int una_test_base16_character_copy_from_base16_stream(
 	          &base16_character,
 	          una_test_base16_stream_utf16le_lower_case_base16_stream,
 	          LIBUNA_BASE16_VARIANT_ENCODING_UTF16_LITTLE_ENDIAN,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -197,7 +197,7 @@ int una_test_base16_character_copy_from_base16_stream(
 	          &base16_character,
 	          una_test_base16_stream_utf32be_upper_case_base16_stream,
 	          LIBUNA_BASE16_VARIANT_ENCODING_UTF32_BIG_ENDIAN,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -219,7 +219,7 @@ int una_test_base16_character_copy_from_base16_stream(
 	          &base16_character,
 	          una_test_base16_stream_utf32le_upper_case_base16_stream,
 	          LIBUNA_BASE16_VARIANT_ENCODING_UTF32_LITTLE_ENDIAN,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -243,7 +243,7 @@ int una_test_base16_character_copy_from_base16_stream(
 	          NULL,
 	          una_test_base16_stream_lower_case_base16_stream,
 	          LIBUNA_BASE16_VARIANT_ENCODING_BYTE_STREAM,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -266,7 +266,7 @@ int una_test_base16_character_copy_from_base16_stream(
 	          &base16_character,
 	          NULL,
 	          LIBUNA_BASE16_VARIANT_ENCODING_BYTE_STREAM,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -289,7 +289,7 @@ int una_test_base16_character_copy_from_base16_stream(
 	          &base16_character,
 	          una_test_base16_stream_lower_case_base16_stream,
 	          0xf0000000UL,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -312,7 +312,7 @@ int una_test_base16_character_copy_from_base16_stream(
 	          &base16_character,
 	          una_test_base16_stream_utf16be_lower_case_error_first_character,
 	          LIBUNA_BASE16_VARIANT_ENCODING_UTF16_LITTLE_ENDIAN,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -361,10 +361,10 @@ int una_test_base16_stream_size_to_byte_stream(
 	result = libuna_base16_stream_size_to_byte_stream(
 	          una_test_base16_stream_lower_case_base16_stream,
 	          32,
-		  &byte_stream_size,
+	          &byte_stream_size,
 	          LIBUNA_BASE16_VARIANT_CASE_LOWER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
 	          0,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -385,10 +385,10 @@ int una_test_base16_stream_size_to_byte_stream(
 	result = libuna_base16_stream_size_to_byte_stream(
 	          una_test_base16_stream_upper_case_base16_stream,
 	          32,
-		  &byte_stream_size,
+	          &byte_stream_size,
 	          LIBUNA_BASE16_VARIANT_CASE_UPPER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
 	          0,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -409,10 +409,10 @@ int una_test_base16_stream_size_to_byte_stream(
 	result = libuna_base16_stream_size_to_byte_stream(
 	          una_test_base16_stream_utf16le_lower_case_base16_stream,
 	          64,
-		  &byte_stream_size,
+	          &byte_stream_size,
 	          LIBUNA_BASE16_VARIANT_ENCODING_UTF16_LITTLE_ENDIAN | LIBUNA_BASE16_VARIANT_CASE_LOWER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
 	          0,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -433,10 +433,10 @@ int una_test_base16_stream_size_to_byte_stream(
 	result = libuna_base16_stream_size_to_byte_stream(
 	          una_test_base16_stream_utf32be_upper_case_base16_stream,
 	          128,
-		  &byte_stream_size,
+	          &byte_stream_size,
 	          LIBUNA_BASE16_VARIANT_ENCODING_UTF32_BIG_ENDIAN | LIBUNA_BASE16_VARIANT_CASE_UPPER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
 	          0,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -457,10 +457,10 @@ int una_test_base16_stream_size_to_byte_stream(
 	result = libuna_base16_stream_size_to_byte_stream(
 	          (uint8_t *) una_test_base16_stream_lower_case_base16_stream_limit64,
 	          228,
-		  &byte_stream_size,
+	          &byte_stream_size,
 	          LIBUNA_BASE16_VARIANT_CASE_MIXED | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_64,
 	          0,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -481,10 +481,10 @@ int una_test_base16_stream_size_to_byte_stream(
 	result = libuna_base16_stream_size_to_byte_stream(
 	          (uint8_t *) una_test_base16_stream_lower_case_base16_stream_limit64_with_whitespace,
 	          272,
-		  &byte_stream_size,
+	          &byte_stream_size,
 	          LIBUNA_BASE16_VARIANT_CASE_MIXED | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_64,
 	          LIBUNA_BASE16_FLAG_STRIP_WHITESPACE,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -505,10 +505,10 @@ int una_test_base16_stream_size_to_byte_stream(
 	result = libuna_base16_stream_size_to_byte_stream(
 	          (uint8_t *) una_test_base16_stream_lower_case_base16_stream_limit76,
 	          227,
-		  &byte_stream_size,
+	          &byte_stream_size,
 	          LIBUNA_BASE16_VARIANT_CASE_MIXED | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_76,
 	          0,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -529,10 +529,10 @@ int una_test_base16_stream_size_to_byte_stream(
 	result = libuna_base16_stream_size_to_byte_stream(
 	          una_test_base16_stream_lower_case_base16_stream,
 	          0,
-		  &byte_stream_size,
+	          &byte_stream_size,
 	          LIBUNA_BASE16_VARIANT_CASE_LOWER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
 	          0,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -554,8 +554,8 @@ int una_test_base16_stream_size_to_byte_stream(
 
 	result = libuna_base16_stream_size_to_byte_stream(
 	          NULL,
-		  32,
-		  &byte_stream_size,
+	          32,
+	          &byte_stream_size,
 	          LIBUNA_BASE16_VARIANT_CASE_LOWER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
 	          0,
 	          &error );
@@ -579,8 +579,8 @@ int una_test_base16_stream_size_to_byte_stream(
 
 	result = libuna_base16_stream_size_to_byte_stream(
 	          una_test_base16_stream_lower_case_base16_stream,
-		  (size_t) SSIZE_MAX + 1,
-		  &byte_stream_size,
+	          (size_t) SSIZE_MAX + 1,
+	          &byte_stream_size,
 	          LIBUNA_BASE16_VARIANT_CASE_LOWER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
 	          0,
 	          &error );
@@ -599,7 +599,7 @@ int una_test_base16_stream_size_to_byte_stream(
 
 	result = libuna_base16_stream_size_to_byte_stream(
 	          una_test_base16_stream_lower_case_base16_stream,
-		  32,
+	          32,
 	          NULL,
 	          LIBUNA_BASE16_VARIANT_CASE_LOWER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
 	          0,
@@ -621,8 +621,8 @@ int una_test_base16_stream_size_to_byte_stream(
 	 */
 	result = libuna_base16_stream_size_to_byte_stream(
 	          una_test_base16_stream_lower_case_base16_stream,
-		  32,
-		  &byte_stream_size,
+	          32,
+	          &byte_stream_size,
 	          0x000000ffUL,
 	          0,
 	          &error );
@@ -644,10 +644,10 @@ int una_test_base16_stream_size_to_byte_stream(
 	result = libuna_base16_stream_size_to_byte_stream(
 	          una_test_base16_stream_upper_case_base16_stream,
 	          32,
-		  &byte_stream_size,
+	          &byte_stream_size,
 	          0x000f0000UL | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
 	          0,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -666,10 +666,10 @@ int una_test_base16_stream_size_to_byte_stream(
 	result = libuna_base16_stream_size_to_byte_stream(
 	          una_test_base16_stream_utf16le_lower_case_base16_stream,
 	          64,
-		  &byte_stream_size,
+	          &byte_stream_size,
 	          0xf0000000UL | LIBUNA_BASE16_VARIANT_CASE_LOWER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
 	          0,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -688,10 +688,10 @@ int una_test_base16_stream_size_to_byte_stream(
 	result = libuna_base16_stream_size_to_byte_stream(
 	          una_test_base16_stream_upper_case_base16_stream,
 	          32,
-		  &byte_stream_size,
+	          &byte_stream_size,
 	          LIBUNA_BASE16_VARIANT_CASE_UPPER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
 	          0xff,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -710,10 +710,10 @@ int una_test_base16_stream_size_to_byte_stream(
 	result = libuna_base16_stream_size_to_byte_stream(
 	          una_test_base16_stream_utf16le_lower_case_base16_stream,
 	          1,
-		  &byte_stream_size,
+	          &byte_stream_size,
 	          LIBUNA_BASE16_VARIANT_ENCODING_UTF16_LITTLE_ENDIAN | LIBUNA_BASE16_VARIANT_CASE_LOWER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
 	          0,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -738,10 +738,10 @@ int una_test_base16_stream_size_to_byte_stream(
 	result = libuna_base16_stream_size_to_byte_stream(
 	          una_test_base16_stream_utf16be_lower_case_error_first_character,
 	          64,
-		  &byte_stream_size,
+	          &byte_stream_size,
 	          LIBUNA_BASE16_VARIANT_ENCODING_UTF16_LITTLE_ENDIAN | LIBUNA_BASE16_VARIANT_CASE_LOWER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
 	          0,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -760,10 +760,10 @@ int una_test_base16_stream_size_to_byte_stream(
 	result = libuna_base16_stream_size_to_byte_stream(
 	          una_test_base16_stream_utf16be_lower_case_error_second_character,
 	          64,
-		  &byte_stream_size,
+	          &byte_stream_size,
 	          LIBUNA_BASE16_VARIANT_ENCODING_UTF16_LITTLE_ENDIAN | LIBUNA_BASE16_VARIANT_CASE_LOWER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
 	          0,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -782,10 +782,10 @@ int una_test_base16_stream_size_to_byte_stream(
 	result = libuna_base16_stream_size_to_byte_stream(
 	          (uint8_t *) una_test_base16_stream_lower_case_base16_stream_limit64,
 	          228,
-		  &byte_stream_size,
+	          &byte_stream_size,
 	          LIBUNA_BASE16_VARIANT_CASE_MIXED | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_76,
 	          0,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -799,17 +799,18 @@ int una_test_base16_stream_size_to_byte_stream(
 	libcerror_error_free(
 	 &error );
 
-/* TODO Incorrect character limit of only last line */
+/* TODO Incorrect character limit of only last line
+ */
 
 	/* Missing whitespace flag
 	 */
 	result = libuna_base16_stream_size_to_byte_stream(
 	          (uint8_t *) una_test_base16_stream_lower_case_base16_stream_limit64_with_whitespace,
 	          272,
-		  &byte_stream_size,
+	          &byte_stream_size,
 	          LIBUNA_BASE16_VARIANT_CASE_MIXED | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_64,
 	          0,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -850,11 +851,11 @@ int una_test_base16_stream_copy_to_byte_stream(
 	result = libuna_base16_stream_copy_to_byte_stream(
 	          una_test_base16_stream_lower_case_base16_stream,
 	          32,
-		  byte_stream,
-		  16,
+	          byte_stream,
+	          16,
 	          LIBUNA_BASE16_VARIANT_CASE_LOWER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
 	          0,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -878,11 +879,11 @@ int una_test_base16_stream_copy_to_byte_stream(
 	result = libuna_base16_stream_copy_to_byte_stream(
 	          una_test_base16_stream_upper_case_base16_stream,
 	          32,
-		  byte_stream,
-		  16,
+	          byte_stream,
+	          16,
 	          LIBUNA_BASE16_VARIANT_CASE_UPPER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
 	          0,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -906,11 +907,11 @@ int una_test_base16_stream_copy_to_byte_stream(
 	result = libuna_base16_stream_copy_to_byte_stream(
 	          una_test_base16_stream_utf16le_lower_case_base16_stream,
 	          64,
-		  byte_stream,
-		  16,
+	          byte_stream,
+	          16,
 	          LIBUNA_BASE16_VARIANT_ENCODING_UTF16_LITTLE_ENDIAN | LIBUNA_BASE16_VARIANT_CASE_LOWER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
 	          0,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -934,11 +935,11 @@ int una_test_base16_stream_copy_to_byte_stream(
 	result = libuna_base16_stream_copy_to_byte_stream(
 	          una_test_base16_stream_utf32be_upper_case_base16_stream,
 	          128,
-		  byte_stream,
-		  16,
+	          byte_stream,
+	          16,
 	          LIBUNA_BASE16_VARIANT_ENCODING_UTF32_BIG_ENDIAN | LIBUNA_BASE16_VARIANT_CASE_UPPER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
 	          0,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -962,11 +963,11 @@ int una_test_base16_stream_copy_to_byte_stream(
 	result = libuna_base16_stream_copy_to_byte_stream(
 	          (uint8_t *) una_test_base16_stream_lower_case_base16_stream_limit64,
 	          228,
-		  byte_stream,
-		  112,
+	          byte_stream,
+	          112,
 	          LIBUNA_BASE16_VARIANT_CASE_MIXED | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_64,
 	          0,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -990,11 +991,11 @@ int una_test_base16_stream_copy_to_byte_stream(
 	result = libuna_base16_stream_copy_to_byte_stream(
 	          (uint8_t *) una_test_base16_stream_lower_case_base16_stream_limit64_with_whitespace,
 	          272,
-		  byte_stream,
-		  112,
+	          byte_stream,
+	          112,
 	          LIBUNA_BASE16_VARIANT_CASE_MIXED | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_64,
 	          LIBUNA_BASE16_FLAG_STRIP_WHITESPACE,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -1018,11 +1019,11 @@ int una_test_base16_stream_copy_to_byte_stream(
 	result = libuna_base16_stream_copy_to_byte_stream(
 	          (uint8_t *) una_test_base16_stream_lower_case_base16_stream_limit76,
 	          227,
-		  byte_stream,
-		  112,
+	          byte_stream,
+	          112,
 	          LIBUNA_BASE16_VARIANT_CASE_MIXED | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_76,
 	          0,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -1047,9 +1048,9 @@ int una_test_base16_stream_copy_to_byte_stream(
 	 */
 	result = libuna_base16_stream_copy_to_byte_stream(
 	          NULL,
-		  32,
-		  byte_stream,
-		  16,
+	          32,
+	          byte_stream,
+	          16,
 	          LIBUNA_BASE16_VARIANT_CASE_LOWER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
 	          0,
 	          &error );
@@ -1068,9 +1069,9 @@ int una_test_base16_stream_copy_to_byte_stream(
 
 	result = libuna_base16_stream_copy_to_byte_stream(
 	          una_test_base16_stream_lower_case_base16_stream,
-		  (size_t) SSIZE_MAX + 1,
-		  byte_stream,
-		  16,
+	          (size_t) SSIZE_MAX + 1,
+	          byte_stream,
+	          16,
 	          LIBUNA_BASE16_VARIANT_CASE_LOWER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
 	          0,
 	          &error );
@@ -1089,9 +1090,9 @@ int una_test_base16_stream_copy_to_byte_stream(
 
 	result = libuna_base16_stream_copy_to_byte_stream(
 	          una_test_base16_stream_lower_case_base16_stream,
-		  32,
+	          32,
 	          NULL,
-		  16,
+	          16,
 	          LIBUNA_BASE16_VARIANT_CASE_LOWER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
 	          0,
 	          &error );
@@ -1110,9 +1111,9 @@ int una_test_base16_stream_copy_to_byte_stream(
 
 	result = libuna_base16_stream_copy_to_byte_stream(
 	          una_test_base16_stream_lower_case_base16_stream,
-		  32,
-		  byte_stream,
-		  (size_t) SSIZE_MAX + 1,
+	          32,
+	          byte_stream,
+	          (size_t) SSIZE_MAX + 1,
 	          LIBUNA_BASE16_VARIANT_CASE_LOWER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
 	          0,
 	          &error );
@@ -1133,9 +1134,9 @@ int una_test_base16_stream_copy_to_byte_stream(
 	 */
 	result = libuna_base16_stream_copy_to_byte_stream(
 	          una_test_base16_stream_lower_case_base16_stream,
-		  32,
-		  byte_stream,
-		  16,
+	          32,
+	          byte_stream,
+	          16,
 	          0x000000ffUL,
 	          0,
 	          &error );
@@ -1156,9 +1157,9 @@ int una_test_base16_stream_copy_to_byte_stream(
 	 */
 	result = libuna_base16_stream_copy_to_byte_stream(
 	          una_test_base16_stream_lower_case_base16_stream,
-		  32,
-		  byte_stream,
-		  16,
+	          32,
+	          byte_stream,
+	          16,
 	          0x000f0000UL | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
 	          0,
 	          &error );
@@ -1179,9 +1180,9 @@ int una_test_base16_stream_copy_to_byte_stream(
 	 */
 	result = libuna_base16_stream_copy_to_byte_stream(
 	          una_test_base16_stream_lower_case_base16_stream,
-		  32,
-		  byte_stream,
-		  16,
+	          32,
+	          byte_stream,
+	          16,
 	          0xf0000000UL | LIBUNA_BASE16_VARIANT_CASE_LOWER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
 	          0,
 	          &error );
@@ -1203,11 +1204,11 @@ int una_test_base16_stream_copy_to_byte_stream(
 	result = libuna_base16_stream_copy_to_byte_stream(
 	          una_test_base16_stream_lower_case_base16_stream,
 	          32,
-		  byte_stream,
-		  16,
+	          byte_stream,
+	          16,
 	          LIBUNA_BASE16_VARIANT_CASE_LOWER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
 	          0xff,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -1232,11 +1233,11 @@ int una_test_base16_stream_copy_to_byte_stream(
 	result = libuna_base16_stream_copy_to_byte_stream(
 	          una_test_base16_stream_lower_case_base16_stream,
 	          32,
-		  byte_stream,
-		  8,
+	          byte_stream,
+	          8,
 	          LIBUNA_BASE16_VARIANT_CASE_LOWER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
 	          0,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -1255,11 +1256,11 @@ int una_test_base16_stream_copy_to_byte_stream(
 	result = libuna_base16_stream_copy_to_byte_stream(
 	          una_test_base16_stream_upper_case_base16_stream,
 	          32,
-		  byte_stream,
-		  16,
+	          byte_stream,
+	          16,
 	          LIBUNA_BASE16_VARIANT_CASE_LOWER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
 	          0,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -1278,11 +1279,11 @@ int una_test_base16_stream_copy_to_byte_stream(
 	result = libuna_base16_stream_copy_to_byte_stream(
 	          una_test_base16_stream_utf16be_lower_case_error_first_character,
 	          64,
-		  byte_stream,
-		  16,
+	          byte_stream,
+	          16,
 	          LIBUNA_BASE16_VARIANT_ENCODING_UTF16_LITTLE_ENDIAN | LIBUNA_BASE16_VARIANT_CASE_LOWER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
 	          0,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -1301,11 +1302,11 @@ int una_test_base16_stream_copy_to_byte_stream(
 	result = libuna_base16_stream_copy_to_byte_stream(
 	          una_test_base16_stream_utf16be_lower_case_error_second_character,
 	          64,
-		  byte_stream,
-		  16,
+	          byte_stream,
+	          16,
 	          LIBUNA_BASE16_VARIANT_ENCODING_UTF16_LITTLE_ENDIAN | LIBUNA_BASE16_VARIANT_CASE_LOWER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
 	          0,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -1324,11 +1325,11 @@ int una_test_base16_stream_copy_to_byte_stream(
 	result = libuna_base16_stream_copy_to_byte_stream(
 	          (uint8_t *) una_test_base16_stream_lower_case_base16_stream_limit64,
 	          228,
-		  byte_stream,
-		  112,
+	          byte_stream,
+	          112,
 	          LIBUNA_BASE16_VARIANT_CASE_MIXED | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_76,
 	          0,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -1342,18 +1343,19 @@ int una_test_base16_stream_copy_to_byte_stream(
 	libcerror_error_free(
 	 &error );
 
-/* TODO Incorrect character limit of only last line */
+/* TODO Incorrect character limit of only last line
+ */
 
 	/* Missing whitespace flag
 	 */
 	result = libuna_base16_stream_copy_to_byte_stream(
 	          (uint8_t *) una_test_base16_stream_lower_case_base16_stream_limit64_with_whitespace,
 	          272,
-		  byte_stream,
-		  112,
+	          byte_stream,
+	          112,
 	          LIBUNA_BASE16_VARIANT_CASE_MIXED | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_64,
 	          0,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -1393,11 +1395,11 @@ int una_test_base16_stream_size_from_byte_stream(
 	base16_stream_size = 0;
 
 	result = libuna_base16_stream_size_from_byte_stream(
-		  una_test_base16_stream_byte_stream,
-		  16,
-		  &base16_stream_size,
+	          una_test_base16_stream_byte_stream,
+	          16,
+	          &base16_stream_size,
 	          LIBUNA_BASE16_VARIANT_CASE_LOWER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -1416,11 +1418,11 @@ int una_test_base16_stream_size_from_byte_stream(
 	base16_stream_size = 0;
 
 	result = libuna_base16_stream_size_from_byte_stream(
-		  una_test_base16_stream_byte_stream,
-		  16,
-		  &base16_stream_size,
+	          una_test_base16_stream_byte_stream,
+	          16,
+	          &base16_stream_size,
 	          LIBUNA_BASE16_VARIANT_CASE_UPPER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -1439,11 +1441,11 @@ int una_test_base16_stream_size_from_byte_stream(
 	base16_stream_size = 0;
 
 	result = libuna_base16_stream_size_from_byte_stream(
-		  una_test_base16_stream_byte_stream,
-		  16,
-		  &base16_stream_size,
+	          una_test_base16_stream_byte_stream,
+	          16,
+	          &base16_stream_size,
 	          LIBUNA_BASE16_VARIANT_ENCODING_UTF16_LITTLE_ENDIAN | LIBUNA_BASE16_VARIANT_CASE_LOWER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -1462,11 +1464,11 @@ int una_test_base16_stream_size_from_byte_stream(
 	base16_stream_size = 0;
 
 	result = libuna_base16_stream_size_from_byte_stream(
-		  una_test_base16_stream_byte_stream,
-		  16,
-		  &base16_stream_size,
+	          una_test_base16_stream_byte_stream,
+	          16,
+	          &base16_stream_size,
 	          LIBUNA_BASE16_VARIANT_ENCODING_UTF32_BIG_ENDIAN | LIBUNA_BASE16_VARIANT_CASE_UPPER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -1485,11 +1487,11 @@ int una_test_base16_stream_size_from_byte_stream(
 	base16_stream_size = 0;
 
 	result = libuna_base16_stream_size_from_byte_stream(
-		  (uint8_t *) una_test_base16_stream_byte_stream_long,
-		  112,
-		  &base16_stream_size,
+	          (uint8_t *) una_test_base16_stream_byte_stream_long,
+	          112,
+	          &base16_stream_size,
 	          LIBUNA_BASE16_VARIANT_CASE_LOWER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_64,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -1508,11 +1510,11 @@ int una_test_base16_stream_size_from_byte_stream(
 	base16_stream_size = 0;
 
 	result = libuna_base16_stream_size_from_byte_stream(
-		  (uint8_t *) una_test_base16_stream_byte_stream_long,
-		  112,
-		  &base16_stream_size,
+	          (uint8_t *) una_test_base16_stream_byte_stream_long,
+	          112,
+	          &base16_stream_size,
 	          LIBUNA_BASE16_VARIANT_CASE_LOWER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_76,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -1533,9 +1535,9 @@ int una_test_base16_stream_size_from_byte_stream(
 	base16_stream_size = 0;
 
 	result = libuna_base16_stream_size_from_byte_stream(
-		  NULL,
-		  16,
-		  &base16_stream_size,
+	          NULL,
+	          16,
+	          &base16_stream_size,
 	          LIBUNA_BASE16_VARIANT_CASE_LOWER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
 	          &error );
 
@@ -1557,9 +1559,9 @@ int una_test_base16_stream_size_from_byte_stream(
 	 &error );
 
 	result = libuna_base16_stream_size_from_byte_stream(
-		  una_test_base16_stream_byte_stream,
-		  (size_t) SSIZE_MAX + 1,
-		  &base16_stream_size,
+	          una_test_base16_stream_byte_stream,
+	          (size_t) SSIZE_MAX + 1,
+	          &base16_stream_size,
 	          LIBUNA_BASE16_VARIANT_CASE_LOWER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
 	          &error );
 
@@ -1581,9 +1583,9 @@ int una_test_base16_stream_size_from_byte_stream(
 	 &error );
 
 	result = libuna_base16_stream_size_from_byte_stream(
-		  una_test_base16_stream_byte_stream,
-		  16,
-		  NULL,
+	          una_test_base16_stream_byte_stream,
+	          16,
+	          NULL,
 	          LIBUNA_BASE16_VARIANT_CASE_LOWER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
 	          &error );
 
@@ -1607,9 +1609,9 @@ int una_test_base16_stream_size_from_byte_stream(
 	/* Invalid character limit
 	 */
 	result = libuna_base16_stream_size_from_byte_stream(
-		  una_test_base16_stream_byte_stream,
-		  16,
-		  &base16_stream_size,
+	          una_test_base16_stream_byte_stream,
+	          16,
+	          &base16_stream_size,
 	          0x000000ffUL,
 	          &error );
 
@@ -1633,9 +1635,9 @@ int una_test_base16_stream_size_from_byte_stream(
 	/* Invalid variant
 	 */
 	result = libuna_base16_stream_size_from_byte_stream(
-		  una_test_base16_stream_byte_stream,
-		  16,
-		  &base16_stream_size,
+	          una_test_base16_stream_byte_stream,
+	          16,
+	          &base16_stream_size,
 	          0x000f0000UL | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
 	          &error );
 
@@ -1659,9 +1661,9 @@ int una_test_base16_stream_size_from_byte_stream(
 	/* Invalid encoding
 	 */
 	result = libuna_base16_stream_size_from_byte_stream(
-		  una_test_base16_stream_byte_stream,
-		  16,
-		  &base16_stream_size,
+	          una_test_base16_stream_byte_stream,
+	          16,
+	          &base16_stream_size,
 	          0xf0000000UL | LIBUNA_BASE16_VARIANT_CASE_LOWER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
 	          &error );
 
@@ -1707,12 +1709,12 @@ int una_test_base16_stream_copy_from_byte_stream(
 	/* Test regular cases
 	 */
 	result = libuna_base16_stream_copy_from_byte_stream(
-		  base16_stream,
-		  32,
-		  una_test_base16_stream_byte_stream,
-		  16,
+	          base16_stream,
+	          32,
+	          una_test_base16_stream_byte_stream,
+	          16,
 	          LIBUNA_BASE16_VARIANT_CASE_LOWER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -1737,9 +1739,9 @@ int una_test_base16_stream_copy_from_byte_stream(
 	 */
 	result = libuna_base16_stream_copy_from_byte_stream(
 	          NULL,
-		  32,
-		  una_test_base16_stream_byte_stream,
-		  16,
+	          32,
+	          una_test_base16_stream_byte_stream,
+	          16,
 	          LIBUNA_BASE16_VARIANT_CASE_LOWER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
 	          &error );
 
@@ -1783,13 +1785,13 @@ int una_test_base16_stream_with_index_copy_from_byte_stream(
 	base16_stream_index = 0;
 
 	result = libuna_base16_stream_with_index_copy_from_byte_stream(
-		  base16_stream,
-		  32,
-		  &base16_stream_index,
-		  una_test_base16_stream_byte_stream,
-		  16,
+	          base16_stream,
+	          32,
+	          &base16_stream_index,
+	          una_test_base16_stream_byte_stream,
+	          16,
 	          LIBUNA_BASE16_VARIANT_CASE_LOWER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -1818,13 +1820,13 @@ int una_test_base16_stream_with_index_copy_from_byte_stream(
 	base16_stream_index = 0;
 
 	result = libuna_base16_stream_with_index_copy_from_byte_stream(
-		  base16_stream,
-		  32,
-		  &base16_stream_index,
-		  una_test_base16_stream_byte_stream,
-		  16,
+	          base16_stream,
+	          32,
+	          &base16_stream_index,
+	          una_test_base16_stream_byte_stream,
+	          16,
 	          LIBUNA_BASE16_VARIANT_CASE_UPPER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -1853,13 +1855,13 @@ int una_test_base16_stream_with_index_copy_from_byte_stream(
 	base16_stream_index = 0;
 
 	result = libuna_base16_stream_with_index_copy_from_byte_stream(
-		  base16_stream,
-		  64,
-		  &base16_stream_index,
-		  una_test_base16_stream_byte_stream,
-		  16,
+	          base16_stream,
+	          64,
+	          &base16_stream_index,
+	          una_test_base16_stream_byte_stream,
+	          16,
 	          LIBUNA_BASE16_VARIANT_ENCODING_UTF16_BIG_ENDIAN | LIBUNA_BASE16_VARIANT_CASE_LOWER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -1888,13 +1890,13 @@ int una_test_base16_stream_with_index_copy_from_byte_stream(
 	base16_stream_index = 0;
 
 	result = libuna_base16_stream_with_index_copy_from_byte_stream(
-		  base16_stream,
-		  64,
-		  &base16_stream_index,
-		  una_test_base16_stream_byte_stream,
-		  16,
+	          base16_stream,
+	          64,
+	          &base16_stream_index,
+	          una_test_base16_stream_byte_stream,
+	          16,
 	          LIBUNA_BASE16_VARIANT_ENCODING_UTF16_LITTLE_ENDIAN | LIBUNA_BASE16_VARIANT_CASE_LOWER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -1923,13 +1925,13 @@ int una_test_base16_stream_with_index_copy_from_byte_stream(
 	base16_stream_index = 0;
 
 	result = libuna_base16_stream_with_index_copy_from_byte_stream(
-		  base16_stream,
-		  128,
-		  &base16_stream_index,
-		  una_test_base16_stream_byte_stream,
-		  16,
+	          base16_stream,
+	          128,
+	          &base16_stream_index,
+	          una_test_base16_stream_byte_stream,
+	          16,
 	          LIBUNA_BASE16_VARIANT_ENCODING_UTF32_BIG_ENDIAN | LIBUNA_BASE16_VARIANT_CASE_UPPER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -1958,13 +1960,13 @@ int una_test_base16_stream_with_index_copy_from_byte_stream(
 	base16_stream_index = 0;
 
 	result = libuna_base16_stream_with_index_copy_from_byte_stream(
-		  base16_stream,
-		  128,
-		  &base16_stream_index,
-		  una_test_base16_stream_byte_stream,
-		  16,
+	          base16_stream,
+	          128,
+	          &base16_stream_index,
+	          una_test_base16_stream_byte_stream,
+	          16,
 	          LIBUNA_BASE16_VARIANT_ENCODING_UTF32_LITTLE_ENDIAN | LIBUNA_BASE16_VARIANT_CASE_UPPER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -1993,13 +1995,13 @@ int una_test_base16_stream_with_index_copy_from_byte_stream(
 	base16_stream_index = 0;
 
 	result = libuna_base16_stream_with_index_copy_from_byte_stream(
-		  base16_stream,
-		  228,
-		  &base16_stream_index,
-		  (uint8_t *) una_test_base16_stream_byte_stream_long,
-		  112,
+	          base16_stream,
+	          228,
+	          &base16_stream_index,
+	          (uint8_t *) una_test_base16_stream_byte_stream_long,
+	          112,
 	          LIBUNA_BASE16_VARIANT_CASE_LOWER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_64,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -2028,13 +2030,13 @@ int una_test_base16_stream_with_index_copy_from_byte_stream(
 	base16_stream_index = 0;
 
 	result = libuna_base16_stream_with_index_copy_from_byte_stream(
-		  base16_stream,
-		  227,
-		  &base16_stream_index,
-		  (uint8_t *) una_test_base16_stream_byte_stream_long,
-		  112,
+	          base16_stream,
+	          227,
+	          &base16_stream_index,
+	          (uint8_t *) una_test_base16_stream_byte_stream_long,
+	          112,
 	          LIBUNA_BASE16_VARIANT_CASE_LOWER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_76,
-		  &error );
+	          &error );
 
 	UNA_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -2066,10 +2068,10 @@ int una_test_base16_stream_with_index_copy_from_byte_stream(
 
 	result = libuna_base16_stream_with_index_copy_from_byte_stream(
 	          NULL,
-		  32,
-		  &base16_stream_index,
-		  una_test_base16_stream_byte_stream,
-		  16,
+	          32,
+	          &base16_stream_index,
+	          una_test_base16_stream_byte_stream,
+	          16,
 	          LIBUNA_BASE16_VARIANT_CASE_LOWER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
 	          &error );
 
@@ -2092,10 +2094,10 @@ int una_test_base16_stream_with_index_copy_from_byte_stream(
 
 	result = libuna_base16_stream_with_index_copy_from_byte_stream(
 	          base16_stream,
-		  (size_t) SSIZE_MAX + 1,
-		  &base16_stream_index,
-		  una_test_base16_stream_byte_stream,
-		  16,
+	          (size_t) SSIZE_MAX + 1,
+	          &base16_stream_index,
+	          una_test_base16_stream_byte_stream,
+	          16,
 	          LIBUNA_BASE16_VARIANT_CASE_LOWER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
 	          &error );
 
@@ -2118,10 +2120,10 @@ int una_test_base16_stream_with_index_copy_from_byte_stream(
 
 	result = libuna_base16_stream_with_index_copy_from_byte_stream(
 	          base16_stream,
-		  32,
-		  NULL,
-		  una_test_base16_stream_byte_stream,
-		  16,
+	          32,
+	          NULL,
+	          una_test_base16_stream_byte_stream,
+	          16,
 	          LIBUNA_BASE16_VARIANT_CASE_LOWER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
 	          &error );
 
@@ -2146,10 +2148,10 @@ int una_test_base16_stream_with_index_copy_from_byte_stream(
 
 	result = libuna_base16_stream_with_index_copy_from_byte_stream(
 	          base16_stream,
-		  32,
-		  &base16_stream_index,
-		  una_test_base16_stream_byte_stream,
-		  16,
+	          32,
+	          &base16_stream_index,
+	          una_test_base16_stream_byte_stream,
+	          16,
 	          LIBUNA_BASE16_VARIANT_CASE_LOWER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
 	          &error );
 
@@ -2174,10 +2176,10 @@ int una_test_base16_stream_with_index_copy_from_byte_stream(
 
 	result = libuna_base16_stream_with_index_copy_from_byte_stream(
 	          base16_stream,
-		  32,
-		  &base16_stream_index,
-		  NULL,
-		  16,
+	          32,
+	          &base16_stream_index,
+	          NULL,
+	          16,
 	          LIBUNA_BASE16_VARIANT_CASE_LOWER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
 	          &error );
 
@@ -2200,10 +2202,10 @@ int una_test_base16_stream_with_index_copy_from_byte_stream(
 
 	result = libuna_base16_stream_with_index_copy_from_byte_stream(
 	          base16_stream,
-		  32,
-		  &base16_stream_index,
-		  una_test_base16_stream_byte_stream,
-		  (size_t) SSIZE_MAX + 1,
+	          32,
+	          &base16_stream_index,
+	          una_test_base16_stream_byte_stream,
+	          (size_t) SSIZE_MAX + 1,
 	          LIBUNA_BASE16_VARIANT_CASE_LOWER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
 	          &error );
 
@@ -2228,10 +2230,10 @@ int una_test_base16_stream_with_index_copy_from_byte_stream(
 	 */
 	result = libuna_base16_stream_with_index_copy_from_byte_stream(
 	          base16_stream,
-		  32,
-		  &base16_stream_index,
-		  una_test_base16_stream_byte_stream,
-		  16,
+	          32,
+	          &base16_stream_index,
+	          una_test_base16_stream_byte_stream,
+	          16,
 	          0x000000ffUL,
 	          &error );
 
@@ -2256,10 +2258,10 @@ int una_test_base16_stream_with_index_copy_from_byte_stream(
 	 */
 	result = libuna_base16_stream_with_index_copy_from_byte_stream(
 	          base16_stream,
-		  32,
-		  &base16_stream_index,
-		  una_test_base16_stream_byte_stream,
-		  16,
+	          32,
+	          &base16_stream_index,
+	          una_test_base16_stream_byte_stream,
+	          16,
 	          0x000f0000UL | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
 	          &error );
 
@@ -2284,10 +2286,10 @@ int una_test_base16_stream_with_index_copy_from_byte_stream(
 	 */
 	result = libuna_base16_stream_with_index_copy_from_byte_stream(
 	          base16_stream,
-		  32,
-		  &base16_stream_index,
-		  una_test_base16_stream_byte_stream,
-		  16,
+	          32,
+	          &base16_stream_index,
+	          una_test_base16_stream_byte_stream,
+	          16,
 	          0xf0000000UL | LIBUNA_BASE16_VARIANT_CASE_LOWER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
 	          &error );
 
@@ -2314,10 +2316,10 @@ int una_test_base16_stream_with_index_copy_from_byte_stream(
 
 	result = libuna_base16_stream_with_index_copy_from_byte_stream(
 	          base16_stream,
-		  8,
-		  &base16_stream_index,
-		  una_test_base16_stream_byte_stream,
-		  16,
+	          8,
+	          &base16_stream_index,
+	          una_test_base16_stream_byte_stream,
+	          16,
 	          LIBUNA_BASE16_VARIANT_CASE_LOWER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
 	          &error );
 
@@ -2330,6 +2332,521 @@ int una_test_base16_stream_with_index_copy_from_byte_stream(
 	 "base16_stream_index",
 	 base16_stream_index,
 	 (size_t) 0 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+/* Tests base16 stream variants, encodings, whitespace stripping, and error cases
+ * Returns 1 if successful or 0 if not
+ */
+int una_test_base16_stream_variants(
+     void )
+{
+	uint8_t long_byte_stream[ 40 ];
+	uint8_t encoded_stream[ 512 ];
+	uint8_t decoded_stream[ 64 ];
+	uint32_t encodings[ 5 ] = {
+		LIBUNA_BASE16_VARIANT_ENCODING_BYTE_STREAM,
+		LIBUNA_BASE16_VARIANT_ENCODING_UTF16_BIG_ENDIAN,
+		LIBUNA_BASE16_VARIANT_ENCODING_UTF16_LITTLE_ENDIAN,
+		LIBUNA_BASE16_VARIANT_ENCODING_UTF32_BIG_ENDIAN,
+		LIBUNA_BASE16_VARIANT_ENCODING_UTF32_LITTLE_ENDIAN };
+	uint32_t char_limits[ 3 ] = {
+		LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
+		LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_64,
+		LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_76 };
+	uint8_t bad_lead_nl[ 6 ]  = "\n4142";
+	uint8_t bad_ws_mid[ 8 ]   = "41  42";
+	uint8_t bad_char[ 4 ]     = "41ZZ";
+	uint8_t bad_odd[ 3 ]      = "414";
+	uint8_t bad_line[ 10 ]    = "4142\n4344";
+	uint8_t crlf_ws[ 16 ]     = " 4142 \r\n 4344 \r\n";
+
+	libcerror_error_t *error  = NULL;
+	size_t base16_stream_idx  = 0;
+	size_t base16_stream_size = 0;
+	size_t byte_stream_size   = 0;
+	size_t idx                = 0;
+	uint32_t variant          = 0;
+	int char_limit_index      = 0;
+	int encoding_index        = 0;
+	int result                = 0;
+
+	for( idx = 0;
+	     idx < 40;
+	     idx++ )
+	{
+		long_byte_stream[ idx ] = (uint8_t) ( 0x30 + idx );
+	}
+	for( encoding_index = 0;
+	     encoding_index < 5;
+	     encoding_index++ )
+	{
+		for( char_limit_index = 0;
+		     char_limit_index < 3;
+		     char_limit_index++ )
+		{
+			variant = encodings[ encoding_index ]
+			        | char_limits[ char_limit_index ]
+			        | LIBUNA_BASE16_VARIANT_CASE_UPPER;
+
+			result = libuna_base16_stream_size_from_byte_stream(
+			          long_byte_stream,
+			          40,
+			          &base16_stream_size,
+			          variant,
+			          &error );
+
+			UNA_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 1 );
+
+			UNA_TEST_ASSERT_IS_NULL(
+			 "error",
+			 error );
+
+			base16_stream_idx = 0;
+
+			result = libuna_base16_stream_with_index_copy_from_byte_stream(
+			          encoded_stream,
+			          base16_stream_size,
+			          &base16_stream_idx,
+			          long_byte_stream,
+			          40,
+			          variant,
+			          &error );
+
+			UNA_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 1 );
+
+			UNA_TEST_ASSERT_IS_NULL(
+			 "error",
+			 error );
+
+			result = libuna_base16_stream_size_to_byte_stream(
+			          encoded_stream,
+			          base16_stream_idx,
+			          &byte_stream_size,
+			          variant,
+			          0,
+			          &error );
+
+			UNA_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 1 );
+
+			UNA_TEST_ASSERT_EQUAL_SIZE(
+			 "byte_stream_size",
+			 byte_stream_size,
+			 (size_t) 40 );
+
+			UNA_TEST_ASSERT_IS_NULL(
+			 "error",
+			 error );
+
+			result = libuna_base16_stream_copy_to_byte_stream(
+			          encoded_stream,
+			          base16_stream_idx,
+			          decoded_stream,
+			          40,
+			          variant,
+			          0,
+			          &error );
+
+			UNA_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 1 );
+
+			UNA_TEST_ASSERT_IS_NULL(
+			 "error",
+			 error );
+		}
+	}
+	/* Whitespace + CRLF valid case
+	 */
+	result = libuna_base16_stream_size_to_byte_stream(
+	          crlf_ws,
+	          16,
+	          &byte_stream_size,
+	          LIBUNA_BASE16_VARIANT_RFC4648,
+	          LIBUNA_BASE16_FLAG_STRIP_WHITESPACE,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	UNA_TEST_ASSERT_EQUAL_SIZE(
+	 "byte_stream_size",
+	 byte_stream_size,
+	 (size_t) 4 );
+
+	UNA_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libuna_base16_stream_copy_to_byte_stream(
+	          crlf_ws,
+	          16,
+	          decoded_stream,
+	          4,
+	          LIBUNA_BASE16_VARIANT_RFC4648,
+	          LIBUNA_BASE16_FLAG_STRIP_WHITESPACE,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	UNA_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Error cases in size_to_byte_stream and copy_to_byte_stream
+	 */
+	result = libuna_base16_stream_size_to_byte_stream(
+	          bad_lead_nl,
+	          5,
+	          &byte_stream_size,
+	          LIBUNA_BASE16_VARIANT_RFC4648,
+	          LIBUNA_BASE16_FLAG_STRIP_WHITESPACE,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libuna_base16_stream_copy_to_byte_stream(
+	          bad_lead_nl,
+	          5,
+	          decoded_stream,
+	          64,
+	          LIBUNA_BASE16_VARIANT_RFC4648,
+	          LIBUNA_BASE16_FLAG_STRIP_WHITESPACE,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libuna_base16_stream_size_to_byte_stream(
+	          bad_ws_mid,
+	          6,
+	          &byte_stream_size,
+	          LIBUNA_BASE16_VARIANT_RFC4648,
+	          LIBUNA_BASE16_FLAG_STRIP_WHITESPACE,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libuna_base16_stream_copy_to_byte_stream(
+	          bad_ws_mid,
+	          6,
+	          decoded_stream,
+	          64,
+	          LIBUNA_BASE16_VARIANT_RFC4648,
+	          LIBUNA_BASE16_FLAG_STRIP_WHITESPACE,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libuna_base16_stream_size_to_byte_stream(
+	          crlf_ws,
+	          16,
+	          &byte_stream_size,
+	          LIBUNA_BASE16_VARIANT_RFC4648,
+	          0,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libuna_base16_stream_copy_to_byte_stream(
+	          crlf_ws,
+	          16,
+	          decoded_stream,
+	          64,
+	          LIBUNA_BASE16_VARIANT_RFC4648,
+	          0,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libuna_base16_stream_size_to_byte_stream(
+	          bad_char,
+	          4,
+	          &byte_stream_size,
+	          LIBUNA_BASE16_VARIANT_CASE_LOWER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
+	          0,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libuna_base16_stream_size_to_byte_stream(
+	          bad_char,
+	          4,
+	          &byte_stream_size,
+	          LIBUNA_BASE16_VARIANT_CASE_UPPER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
+	          0,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libuna_base16_stream_size_to_byte_stream(
+	          bad_char,
+	          4,
+	          &byte_stream_size,
+	          LIBUNA_BASE16_VARIANT_CASE_MIXED | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
+	          0,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libuna_base16_stream_copy_to_byte_stream(
+	          bad_char,
+	          4,
+	          decoded_stream,
+	          64,
+	          LIBUNA_BASE16_VARIANT_CASE_UPPER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_NONE,
+	          0,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libuna_base16_stream_size_to_byte_stream(
+	          bad_odd,
+	          3,
+	          &byte_stream_size,
+	          LIBUNA_BASE16_VARIANT_RFC4648,
+	          0,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libuna_base16_stream_copy_to_byte_stream(
+	          bad_odd,
+	          3,
+	          decoded_stream,
+	          64,
+	          LIBUNA_BASE16_VARIANT_RFC4648,
+	          0,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libuna_base16_stream_size_to_byte_stream(
+	          bad_line,
+	          9,
+	          &byte_stream_size,
+	          LIBUNA_BASE16_VARIANT_CASE_UPPER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_64,
+	          0,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libuna_base16_stream_copy_to_byte_stream(
+	          bad_line,
+	          9,
+	          decoded_stream,
+	          64,
+	          LIBUNA_BASE16_VARIANT_CASE_UPPER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_64,
+	          0,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libuna_base16_stream_copy_to_byte_stream(
+	          crlf_ws,
+	          16,
+	          decoded_stream,
+	          1,
+	          LIBUNA_BASE16_VARIANT_RFC4648,
+	          LIBUNA_BASE16_FLAG_STRIP_WHITESPACE,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Last line exceeds limit 64
+	 */
+	result = libuna_base16_stream_size_to_byte_stream(
+	          encoded_stream,
+	          80,
+	          &byte_stream_size,
+	          LIBUNA_BASE16_VARIANT_CASE_UPPER | LIBUNA_BASE16_VARIANT_CHARACTER_LIMIT_64,
+	          0,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
 
 	UNA_TEST_ASSERT_IS_NOT_NULL(
 	 "error",
@@ -2391,6 +2908,10 @@ int main(
 	UNA_TEST_RUN(
 	 "libuna_base16_stream_with_index_copy_from_byte_stream",
 	 una_test_base16_stream_with_index_copy_from_byte_stream );
+
+	UNA_TEST_RUN(
+	 "libuna_base16_stream_variants",
+	 una_test_base16_stream_variants );
 
 	return( EXIT_SUCCESS );
 

@@ -291,35 +291,38 @@ int libuna_codepage_mac_thai_copy_to_byte_stream(
 
 		byte_stream_value = libuna_codepage_mac_thai_unicode_to_byte_stream_base_0x2008[ unicode_character ];
 	}
-	else switch( unicode_character )
+	else
 	{
-		case 0x00a9:
-			byte_stream_value = 0xfb;
-			break;
+		switch( unicode_character )
+		{
+			case 0x00a9:
+				byte_stream_value = 0xfb;
+				break;
 
-		case 0x00ab:
-			byte_stream_value = 0x80;
-			break;
+			case 0x00ab:
+				byte_stream_value = 0x80;
+				break;
 
-		case 0x00ae:
-			byte_stream_value = 0xfa;
-			break;
+			case 0x00ae:
+				byte_stream_value = 0xfa;
+				break;
 
-		case 0x00bb:
-			byte_stream_value = 0x81;
-			break;
+			case 0x00bb:
+				byte_stream_value = 0x81;
+				break;
 
-		case 0x2060:
-			byte_stream_value = 0xdb;
-			break;
+			case 0x2060:
+				byte_stream_value = 0xdb;
+				break;
 
-		case 0x2122:
-			byte_stream_value = 0xee;
-			break;
+			case 0x2122:
+				byte_stream_value = 0xee;
+				break;
 
-		default:
-			byte_stream_value = 0x1a;
-			break;
+			default:
+				byte_stream_value = 0x1a;
+				break;
+		}
 	}
 	byte_stream[ safe_byte_stream_index++ ] = (uint8_t) ( byte_stream_value & 0x00ff );
 

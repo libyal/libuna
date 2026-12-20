@@ -259,6 +259,36 @@ int una_test_codepage_windows_1250_copy_to_byte_stream(
 		 result,
 		 0 );
 	}
+	/* Test replacement case
+	 */
+	byte_stream_index = 0;
+
+	result = libuna_codepage_windows_1250_copy_to_byte_stream(
+	          0x0000ffffUL,
+	          byte_stream,
+	          16,
+	          &byte_stream_index,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	UNA_TEST_ASSERT_EQUAL_SIZE(
+	 "byte_stream_index",
+	 byte_stream_index,
+	 (size_t) 1 );
+
+	UNA_TEST_ASSERT_EQUAL_UINT8(
+	 "byte_stream[ 0 ]",
+	 byte_stream[ 0 ],
+	 0x1a );
+
+	UNA_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
 	/* Test error cases
 	 */
 	byte_stream_index = 0;
@@ -388,6 +418,6 @@ int main(
 on_error:
 	return( EXIT_FAILURE );
 
-#endif /* defined( __GNUC__ ) && !defined( LIBUNA_DLL_IMPORT ) */
+#endif
 }
 

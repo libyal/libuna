@@ -211,7 +211,8 @@ int una_test_codepage_windows_932_copy_from_byte_stream(
 		 "error",
 		 error );
 	}
-/* TODO add test for replacements */
+/* TODO add test for replacements
+ */
 
 	/* Test error cases
 	 */
@@ -517,6 +518,6 @@ int main(
 on_error:
 	return( EXIT_FAILURE );
 
-#endif /* defined( __GNUC__ ) && !defined( LIBUNA_DLL_IMPORT ) */
+#endif
 }
 

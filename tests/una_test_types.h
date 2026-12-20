@@ -53,7 +53,7 @@ struct una_test_byte_stream_to_unicode
 enum UNA_TEST_UNICODE_FLAGS
 {
 	UNA_TEST_UNICODE_FLAG_IS_DUPLICATE		= 1,
-	UNA_TEST_UNICODE_FLAG_NEEDS_SPECIAL_HANDLING	= 2,
+	UNA_TEST_UNICODE_FLAG_NEEDS_SPECIAL_HANDLING	= 2
 };
 
 #if defined( __cplusplus )

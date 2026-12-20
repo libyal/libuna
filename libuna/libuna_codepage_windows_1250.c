@@ -286,23 +286,26 @@ int libuna_codepage_windows_1250_copy_to_byte_stream(
 
 		byte_stream_value = libuna_codepage_windows_1250_unicode_to_byte_stream_base_0x2030[ unicode_character ];
 	}
-	else switch( unicode_character )
+	else
 	{
-		case 0x02c7:
-			byte_stream_value = 0xa1;
-			break;
+		switch( unicode_character )
+		{
+			case 0x02c7:
+				byte_stream_value = 0xa1;
+				break;
 
-		case 0x20ac:
-			byte_stream_value = 0x80;
-			break;
+			case 0x20ac:
+				byte_stream_value = 0x80;
+				break;
 
-		case 0x2122:
-			byte_stream_value = 0x99;
-			break;
+			case 0x2122:
+				byte_stream_value = 0x99;
+				break;
 
-		default:
-			byte_stream_value = 0x1a;
-			break;
+			default:
+				byte_stream_value = 0x1a;
+				break;
+		}
 	}
 	byte_stream[ safe_byte_stream_index++ ] = (uint8_t) ( byte_stream_value & 0x00ff );
 

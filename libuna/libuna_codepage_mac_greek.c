@@ -262,39 +262,42 @@ int libuna_codepage_mac_greek_copy_to_byte_stream(
 
 		byte_stream_value = libuna_codepage_mac_greek_unicode_to_byte_stream_base_0x2010[ unicode_character ];
 	}
-	else switch( unicode_character )
+	else
 	{
-		case 0x0153:
-			byte_stream_value = 0xcf;
-			break;
+		switch( unicode_character )
+		{
+			case 0x0153:
+				byte_stream_value = 0xcf;
+				break;
 
-		case 0x20ac:
-			byte_stream_value = 0x9c;
-			break;
+			case 0x20ac:
+				byte_stream_value = 0x9c;
+				break;
 
-		case 0x2122:
-			byte_stream_value = 0x93;
-			break;
+			case 0x2122:
+				byte_stream_value = 0x93;
+				break;
 
-		case 0x2248:
-			byte_stream_value = 0xc5;
-			break;
+			case 0x2248:
+				byte_stream_value = 0xc5;
+				break;
 
-		case 0x2260:
-			byte_stream_value = 0xad;
-			break;
+			case 0x2260:
+				byte_stream_value = 0xad;
+				break;
 
-		case 0x2264:
-			byte_stream_value = 0xb2;
-			break;
+			case 0x2264:
+				byte_stream_value = 0xb2;
+				break;
 
-		case 0x2265:
-			byte_stream_value = 0xb3;
-			break;
+			case 0x2265:
+				byte_stream_value = 0xb3;
+				break;
 
-		default:
-			byte_stream_value = 0x1a;
-			break;
+			default:
+				byte_stream_value = 0x1a;
+				break;
+		}
 	}
 	byte_stream[ safe_byte_stream_index++ ] = (uint8_t) ( byte_stream_value & 0x00ff );
 

@@ -106,8 +106,8 @@ int libuna_utf32_string_size_from_byte_stream(
 		/* Determine how many UTF-32 character byte double words are required
 		 */
 		if( libuna_unicode_character_size_to_utf32(
-		    unicode_character,
-		    utf32_string_size,
+		     unicode_character,
+		     utf32_string_size,
 		     error ) != 1 )
 		{
 			libcerror_error_set(
@@ -860,7 +860,7 @@ int libuna_utf32_string_compare_with_utf7_stream(
 		     utf7_stream_size,
 		     &utf7_stream_index,
 		     &utf7_stream_base64_data,
-                     error ) != 1 )
+		     error ) != 1 )
 		{
 			libcerror_error_set(
 			 error,
@@ -1260,8 +1260,8 @@ int libuna_utf32_string_size_from_utf8_stream(
 		/* Determine how many UTF-32 character bytes are required
 		 */
 		if( libuna_unicode_character_size_to_utf32(
-		    unicode_character,
-		    utf32_string_size,
+		     unicode_character,
+		     utf32_string_size,
 		     error ) != 1 )
 		{
 			libcerror_error_set(
@@ -1599,7 +1599,7 @@ int libuna_utf32_string_compare_with_utf8_stream(
 		     utf8_stream,
 		     utf8_stream_size,
 		     &utf8_stream_index,
-                     error ) != 1 )
+		     error ) != 1 )
 		{
 			libcerror_error_set(
 			 error,
@@ -2433,7 +2433,7 @@ int libuna_utf32_string_compare_with_utf16_stream(
 		     utf16_stream_size,
 		     &utf16_stream_index,
 		     byte_order,
-                     error ) != 1 )
+		     error ) != 1 )
 		{
 			libcerror_error_set(
 			 error,
@@ -2929,7 +2929,7 @@ int libuna_utf32_string_compare_with_utf32_stream(
 	 && ( utf32_stream[ utf32_stream_size - 2 ] == 0 )
 	 && ( utf32_stream[ utf32_stream_size - 1 ] == 0 ) )
 	{
-		utf32_stream_size -= 1;
+		utf32_stream_size -= 4;
 	}
 	while( ( utf32_string_index < utf32_string_size )
 	    && ( utf32_stream_index < utf32_stream_size ) )
@@ -2960,7 +2960,7 @@ int libuna_utf32_string_compare_with_utf32_stream(
 		     utf32_stream_size,
 		     &utf32_stream_index,
 		     byte_order,
-                     error ) != 1 )
+		     error ) != 1 )
 		{
 			libcerror_error_set(
 			 error,
@@ -3005,7 +3005,7 @@ int libuna_utf32_string_size_from_scsu_stream(
 	uint32_t scsu_dynamic_window_positions[ 8 ] = {
 		0x0080, 0x00c0, 0x0400, 0x0600, 0x0900, 0x3040, 0x30a0, 0xff00 };
 
-	static char *function                        = "libuna_utf8_string_size_from_scsu_stream";
+	static char *function                        = "libuna_utf32_string_size_from_scsu_stream";
 	libuna_unicode_character_t unicode_character = 0;
 	size_t scsu_stream_index                     = 0;
 	uint32_t scsu_window_position                = 0;

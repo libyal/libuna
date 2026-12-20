@@ -86,7 +86,7 @@ Tools:
     perhaps some other tricks
     might be useful for automated conversion
   - write man page
-  - update unaexport manpage 
+  - update unaexport manpage
     .Sh SEE ALSO
     .Xr unainfo 1
   - update spec.in file
@@ -96,7 +96,7 @@ Tools:
 Deployment:
 
 Note:
-* iso codepage formatting conversion %s/^0x\(..\)\t0x\(....\)\t#\t/\1 = U+\2 : 
+* iso codepage formatting conversion %s/^0x\(..\)\t0x\(....\)\t#\t/\1 = U+\2 :
 * CodeGear uses OEM codepage e.g. 850
 * streams, except for a (byte stream) ASCII string, are not considered
   terminated by an end-of-string character

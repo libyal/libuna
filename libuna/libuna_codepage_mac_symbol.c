@@ -342,191 +342,194 @@ int libuna_codepage_mac_symbol_copy_to_byte_stream(
 
 		byte_stream_value = libuna_codepage_mac_symbol_unicode_to_byte_stream_base_0x2398[ unicode_character ];
 	}
-	else switch( unicode_character )
+	else
 	{
-		case 0x00a9:
-			byte_stream_value = 0xd3;
-			break;
+		switch( unicode_character )
+		{
+			case 0x00a9:
+				byte_stream_value = 0xd3;
+				break;
 
-		case 0x00ac:
-			byte_stream_value = 0xd8;
-			break;
+			case 0x00ac:
+				byte_stream_value = 0xd8;
+				break;
 
-		case 0x00ae:
-			byte_stream_value = 0xd2;
-			break;
+			case 0x00ae:
+				byte_stream_value = 0xd2;
+				break;
 
-		case 0x00d7:
-			byte_stream_value = 0xb4;
-			break;
+			case 0x00d7:
+				byte_stream_value = 0xb4;
+				break;
 
-		case 0x00f7:
-			byte_stream_value = 0xb8;
-			break;
+			case 0x00f7:
+				byte_stream_value = 0xb8;
+				break;
 
-		case 0x0192:
-			byte_stream_value = 0xa6;
-			break;
+			case 0x0192:
+				byte_stream_value = 0xa6;
+				break;
 
-		case 0x2022:
-			byte_stream_value = 0xb7;
-			break;
+			case 0x2022:
+				byte_stream_value = 0xb7;
+				break;
 
-		case 0x2026:
-			byte_stream_value = 0xbc;
-			break;
+			case 0x2026:
+				byte_stream_value = 0xbc;
+				break;
 
-		case 0x2032:
-			byte_stream_value = 0xa2;
-			break;
+			case 0x2032:
+				byte_stream_value = 0xa2;
+				break;
 
-		case 0x2033:
-			byte_stream_value = 0xb2;
-			break;
+			case 0x2033:
+				byte_stream_value = 0xb2;
+				break;
 
-		case 0x2044:
-			byte_stream_value = 0xa4;
-			break;
+			case 0x2044:
+				byte_stream_value = 0xa4;
+				break;
 
-		case 0x20ac:
-			byte_stream_value = 0xa0;
-			break;
+			case 0x20ac:
+				byte_stream_value = 0xa0;
+				break;
 
-		case 0x2111:
-			byte_stream_value = 0xc1;
-			break;
+			case 0x2111:
+				byte_stream_value = 0xc1;
+				break;
 
-		case 0x2118:
-			byte_stream_value = 0xc3;
-			break;
+			case 0x2118:
+				byte_stream_value = 0xc3;
+				break;
 
-		case 0x211c:
-			byte_stream_value = 0xc2;
-			break;
+			case 0x211c:
+				byte_stream_value = 0xc2;
+				break;
 
-		case 0x2122:
-			byte_stream_value = 0xd4;
-			break;
+			case 0x2122:
+				byte_stream_value = 0xd4;
+				break;
 
-		case 0x2135:
-			byte_stream_value = 0xc0;
-			break;
+			case 0x2135:
+				byte_stream_value = 0xc0;
+				break;
 
-		case 0x2190:
-			byte_stream_value = 0xac;
-			break;
+			case 0x2190:
+				byte_stream_value = 0xac;
+				break;
 
-		case 0x2191:
-			byte_stream_value = 0xad;
-			break;
+			case 0x2191:
+				byte_stream_value = 0xad;
+				break;
 
-		case 0x2192:
-			byte_stream_value = 0xae;
-			break;
+			case 0x2192:
+				byte_stream_value = 0xae;
+				break;
 
-		case 0x2193:
-			byte_stream_value = 0xaf;
-			break;
+			case 0x2193:
+				byte_stream_value = 0xaf;
+				break;
 
-		case 0x2194:
-			byte_stream_value = 0xab;
-			break;
+			case 0x2194:
+				byte_stream_value = 0xab;
+				break;
 
-		case 0x21b5:
-			byte_stream_value = 0xbf;
-			break;
+			case 0x21b5:
+				byte_stream_value = 0xbf;
+				break;
 
-		case 0x21d0:
-			byte_stream_value = 0xdc;
-			break;
+			case 0x21d0:
+				byte_stream_value = 0xdc;
+				break;
 
-		case 0x21d1:
-			byte_stream_value = 0xdd;
-			break;
+			case 0x21d1:
+				byte_stream_value = 0xdd;
+				break;
 
-		case 0x21d2:
-			byte_stream_value = 0xde;
-			break;
+			case 0x21d2:
+				byte_stream_value = 0xde;
+				break;
 
-		case 0x21d3:
-			byte_stream_value = 0xdf;
-			break;
+			case 0x21d3:
+				byte_stream_value = 0xdf;
+				break;
 
-		case 0x21d4:
-			byte_stream_value = 0xdb;
-			break;
+			case 0x21d4:
+				byte_stream_value = 0xdb;
+				break;
 
-		case 0x2260:
-			byte_stream_value = 0xb9;
-			break;
+			case 0x2260:
+				byte_stream_value = 0xb9;
+				break;
 
-		case 0x2261:
-			byte_stream_value = 0xba;
-			break;
+			case 0x2261:
+				byte_stream_value = 0xba;
+				break;
 
-		case 0x2264:
-			byte_stream_value = 0xa3;
-			break;
+			case 0x2264:
+				byte_stream_value = 0xa3;
+				break;
 
-		case 0x2265:
-			byte_stream_value = 0xb3;
-			break;
+			case 0x2265:
+				byte_stream_value = 0xb3;
+				break;
 
-		case 0x22c5:
-			byte_stream_value = 0xd7;
-			break;
+			case 0x22c5:
+				byte_stream_value = 0xd7;
+				break;
 
-		case 0x2320:
-			byte_stream_value = 0xf3;
-			break;
+			case 0x2320:
+				byte_stream_value = 0xf3;
+				break;
 
-		case 0x2321:
-			byte_stream_value = 0xf5;
-			break;
+			case 0x2321:
+				byte_stream_value = 0xf5;
+				break;
 
-		case 0x23d0:
-			byte_stream_value = 0xbd;
-			break;
+			case 0x23d0:
+				byte_stream_value = 0xbd;
+				break;
 
-		case 0x25ca:
-			byte_stream_value = 0xe0;
-			break;
+			case 0x25ca:
+				byte_stream_value = 0xe0;
+				break;
 
-		case 0x2660:
-			byte_stream_value = 0xaa;
-			break;
+			case 0x2660:
+				byte_stream_value = 0xaa;
+				break;
 
-		case 0x2663:
-			byte_stream_value = 0xa7;
-			break;
+			case 0x2663:
+				byte_stream_value = 0xa7;
+				break;
 
-		case 0x2665:
-			byte_stream_value = 0xa9;
-			break;
+			case 0x2665:
+				byte_stream_value = 0xa9;
+				break;
 
-		case 0x2666:
-			byte_stream_value = 0xa8;
-			break;
+			case 0x2666:
+				byte_stream_value = 0xa8;
+				break;
 
-		case 0x3008:
-			byte_stream_value = 0xe1;
-			break;
+			case 0x3008:
+				byte_stream_value = 0xe1;
+				break;
 
-		case 0x3009:
-			byte_stream_value = 0xf1;
-			break;
+			case 0x3009:
+				byte_stream_value = 0xf1;
+				break;
 
-		case 0xf8e5:
-			byte_stream_value = 0x60;
-			break;
+			case 0xf8e5:
+				byte_stream_value = 0x60;
+				break;
 
-		case 0xf8ff:
-			byte_stream_value = 0xf0;
-			break;
+			case 0xf8ff:
+				byte_stream_value = 0xf0;
+				break;
 
-		default:
-			byte_stream_value = 0x1a;
-			break;
+			default:
+				byte_stream_value = 0x1a;
+				break;
+		}
 	}
 	byte_stream[ safe_byte_stream_index++ ] = (uint8_t) ( byte_stream_value & 0x00ff );
 

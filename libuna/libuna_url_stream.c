@@ -72,7 +72,8 @@ int libuna_url_stream_size_from_byte_stream(
 
 		return( -1 );
 	}
-	/* TODO what about end of string character */
+	/* TODO what about end of string character
+	 */
 
 	*url_stream_size = 0;
 
@@ -197,7 +198,8 @@ int libuna_url_stream_copy_from_byte_stream(
 
 		return( -1 );
 	}
-	/* TODO what about end of string character */
+	/* TODO what about end of string character
+	 */
 
 	/* Check if the byte stream contains
 	 * reserved or non-allowed characters that need to be decoded
@@ -286,17 +288,17 @@ int libuna_url_stream_copy_from_byte_stream(
 			}
 			else
 			{
-				url_stream[ url_stream_index++ ] = (uint8_t) 'A' + byte_value;
+				url_stream[ url_stream_index++ ] = (uint8_t) 'A' + byte_value - 10;
 			}
 			byte_value = byte_stream[ byte_stream_index ] & 0x0f;
 
-			if( byte_value < 9 )
+			if( byte_value <= 9 )
 			{
 				url_stream[ url_stream_index++ ] = (uint8_t) '0' + byte_value;
 			}
 			else
 			{
-				url_stream[ url_stream_index++ ] = (uint8_t) 'A' + byte_value;
+				url_stream[ url_stream_index++ ] = (uint8_t) 'A' + byte_value - 10;
 			}
 		}
 		byte_stream_index++;
@@ -517,12 +519,12 @@ int libuna_url_stream_copy_to_byte_stream(
 			if( ( url_stream[ url_stream_index ] >= (uint8_t) 'A' )
 			 && ( url_stream[ url_stream_index ] <= (uint8_t) 'F' ) )
 			{
-				byte_value = url_stream[ url_stream_index ] - (uint8_t) 'A';
+				byte_value = url_stream[ url_stream_index ] - (uint8_t) 'A' + 10;
 			}
 			else if( ( url_stream[ url_stream_index ] >= (uint8_t) 'a' )
 			      && ( url_stream[ url_stream_index ] <= (uint8_t) 'f' ) )
 			{
-				byte_value = url_stream[ url_stream_index ] - (uint8_t) 'a';
+				byte_value = url_stream[ url_stream_index ] - (uint8_t) 'a' + 10;
 			}
 			else if( ( url_stream[ url_stream_index ] >= (uint8_t) '0' )
 			      && ( url_stream[ url_stream_index ] <= (uint8_t) '9' ) )
@@ -547,12 +549,12 @@ int libuna_url_stream_copy_to_byte_stream(
 			if( ( url_stream[ url_stream_index ] >= (uint8_t) 'A' )
 			 && ( url_stream[ url_stream_index ] <= (uint8_t) 'F' ) )
 			{
-				byte_value += url_stream[ url_stream_index ] - (uint8_t) 'A';
+				byte_value += url_stream[ url_stream_index ] - (uint8_t) 'A' + 10;
 			}
 			else if( ( url_stream[ url_stream_index ] >= (uint8_t) 'a' )
 			      && ( url_stream[ url_stream_index ] <= (uint8_t) 'f' ) )
 			{
-				byte_value += url_stream[ url_stream_index ] - (uint8_t) 'a';
+				byte_value += url_stream[ url_stream_index ] - (uint8_t) 'a' + 10;
 			}
 			else if( ( url_stream[ url_stream_index ] >= (uint8_t) '0' )
 			      && ( url_stream[ url_stream_index ] <= (uint8_t) '9' ) )

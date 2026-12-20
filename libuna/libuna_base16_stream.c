@@ -346,11 +346,11 @@ int libuna_base16_stream_size_to_byte_stream(
 			{
 				/* Handle multi-character end-of-line
 				 */
-				if( ( base16_stream_index + ( 2 * base16_character_size ) ) <= base16_stream_size )
+				if( ( base16_stream_index + base16_character_size ) <= base16_stream_size )
 				{
 					if( libuna_base16_character_copy_from_base16_stream(
 					     &base16_character2,
-					     &( base16_stream[ base16_stream_index + base16_character_size ] ),
+					     &( base16_stream[ base16_stream_index ] ),
 					     base16_variant,
 					     error ) != 1 )
 					{
@@ -752,11 +752,11 @@ int libuna_base16_stream_copy_to_byte_stream(
 			{
 				/* Handle multi-character end-of-line
 				 */
-				if( ( base16_stream_index + ( 2 * base16_character_size ) ) <= base16_stream_size )
+				if( ( base16_stream_index + base16_character_size ) <= base16_stream_size )
 				{
 					if( libuna_base16_character_copy_from_base16_stream(
 					     &base16_character2,
-					     &( base16_stream[ base16_stream_index + base16_character_size ] ),
+					     &( base16_stream[ base16_stream_index ] ),
 					     base16_variant,
 					     error ) != 1 )
 					{
@@ -882,6 +882,17 @@ int libuna_base16_stream_copy_to_byte_stream(
 			}
 			byte_value <<= 4;
 
+			if( ( base16_stream_index + base16_character_size ) > base16_stream_size )
+			{
+				libcerror_error_set(
+				 error,
+				 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+				 LIBCERROR_ARGUMENT_ERROR_VALUE_TOO_SMALL,
+				 "%s: base16 stream is too small.",
+				 function );
+
+				return( -1 );
+			}
 			if( libuna_base16_character_copy_from_base16_stream(
 			     &base16_character1,
 			     &( base16_stream[ base16_stream_index ] ),

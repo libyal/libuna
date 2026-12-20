@@ -77,7 +77,7 @@ int libuna_error_sprint(
  */
 int libuna_error_backtrace_fprint(
      libuna_error_t *error,
-      FILE *stream )
+     FILE *stream )
 {
 	int print_count = 0;
 

@@ -309,59 +309,62 @@ int libuna_codepage_mac_farsi_copy_to_byte_stream(
 
 		byte_stream_value = libuna_codepage_mac_farsi_unicode_to_byte_stream_base_0x06f0[ unicode_character ];
 	}
-	else switch( unicode_character )
+	else
 	{
-		case 0x005b:
-			byte_stream_value = 0xdb;
-			break;
+		switch( unicode_character )
+		{
+			case 0x005b:
+				byte_stream_value = 0xdb;
+				break;
 
-		case 0x005c:
-			byte_stream_value = 0xdc;
-			break;
+			case 0x005c:
+				byte_stream_value = 0xdc;
+				break;
 
-		case 0x005d:
-			byte_stream_value = 0xdd;
-			break;
+			case 0x005d:
+				byte_stream_value = 0xdd;
+				break;
 
-		case 0x005e:
-			byte_stream_value = 0xde;
-			break;
+			case 0x005e:
+				byte_stream_value = 0xde;
+				break;
 
-		case 0x005f:
-			byte_stream_value = 0xdf;
-			break;
+			case 0x005f:
+				byte_stream_value = 0xdf;
+				break;
 
-		case 0x007b:
-			byte_stream_value = 0xfb;
-			break;
+			case 0x007b:
+				byte_stream_value = 0xfb;
+				break;
 
-		case 0x007c:
-			byte_stream_value = 0xfc;
-			break;
+			case 0x007c:
+				byte_stream_value = 0xfc;
+				break;
 
-		case 0x007d:
-			byte_stream_value = 0xfd;
-			break;
+			case 0x007d:
+				byte_stream_value = 0xfd;
+				break;
 
-		case 0x06d2:
-			byte_stream_value = 0xff;
-			break;
+			case 0x06d2:
+				byte_stream_value = 0xff;
+				break;
 
-		case 0x06d5:
-			byte_stream_value = 0xf6;
-			break;
+			case 0x06d5:
+				byte_stream_value = 0xf6;
+				break;
 
-		case 0x2026:
-			byte_stream_value = 0x93;
-			break;
+			case 0x2026:
+				byte_stream_value = 0x93;
+				break;
 
-		case 0x274a:
-			byte_stream_value = 0xc0;
-			break;
+			case 0x274a:
+				byte_stream_value = 0xc0;
+				break;
 
-		default:
-			byte_stream_value = 0x1a;
-			break;
+			default:
+				byte_stream_value = 0x1a;
+				break;
+		}
 	}
 	byte_stream[ safe_byte_stream_index++ ] = (uint8_t) ( byte_stream_value & 0x00ff );
 

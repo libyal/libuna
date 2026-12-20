@@ -919,20 +919,20 @@ int libuna_base64_triplet_copy_to_base64_stream(
 	/* Spread the encoding over 3 characters if 2 bytes are available
 	 * Otherwise pad the remaining bytes if required
 	 */
-	if( ( safe_base64_stream_index + base64_character_size ) > base64_stream_size )
-	{
-		libcerror_error_set(
-		 error,
-		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
-		 LIBCERROR_ARGUMENT_ERROR_VALUE_TOO_SMALL,
-		 "%s: base64 stream is too small.",
-		 function );
-
-		return( -1 );
-	}
 	if( ( padding_size < 2 )
 	 || ( padding_character != 0 ) )
 	{
+		if( ( safe_base64_stream_index + base64_character_size ) > base64_stream_size )
+		{
+			libcerror_error_set(
+			 error,
+			 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+			 LIBCERROR_ARGUMENT_ERROR_VALUE_TOO_SMALL,
+			 "%s: base64 stream is too small.",
+			 function );
+
+			return( -1 );
+		}
 		if( padding_size < 2 )
 		{
 			base64_character = sixtet_to_character_table[ sixtet3 ];
@@ -976,20 +976,20 @@ int libuna_base64_triplet_copy_to_base64_stream(
 	/* Spread the encoding over 4 characters if 3 bytes are available
 	 * Otherwise pad the remaining bytes if required
 	 */
-	if( ( safe_base64_stream_index + base64_character_size ) > base64_stream_size )
-	{
-		libcerror_error_set(
-		 error,
-		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
-		 LIBCERROR_ARGUMENT_ERROR_VALUE_TOO_SMALL,
-		 "%s: base64 stream is too small.",
-		 function );
-
-		return( -1 );
-	}
 	if( ( padding_size < 1 )
 	 || ( padding_character != 0 ) )
 	{
+		if( ( safe_base64_stream_index + base64_character_size ) > base64_stream_size )
+		{
+			libcerror_error_set(
+			 error,
+			 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+			 LIBCERROR_ARGUMENT_ERROR_VALUE_TOO_SMALL,
+			 "%s: base64 stream is too small.",
+			 function );
+
+			return( -1 );
+		}
 		if( padding_size < 1 )
 		{
 			base64_character = sixtet_to_character_table[ sixtet4 ];

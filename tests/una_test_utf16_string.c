@@ -406,7 +406,8 @@ int una_test_utf16_string_with_index_copy_from_byte_stream(
 	 result,
 	 0 );
 
-	/* Test input without end-of-string character */
+	/* Test input without end-of-string character
+	 */
 
 	utf16_string_index = 0;
 
@@ -1116,7 +1117,8 @@ int una_test_utf16_string_with_index_copy_from_utf7_stream(
 	 result,
 	 0 );
 
-	/* Test input without end-of-string character */
+	/* Test input without end-of-string character
+	 */
 
 	utf16_string_index = 0;
 
@@ -1769,7 +1771,8 @@ int una_test_utf16_string_with_index_copy_from_utf8(
 	 result,
 	 0 );
 
-	/* Test input without end-of-string character */
+	/* Test input without end-of-string character
+	 */
 
 	utf16_string_index = 0;
 
@@ -2232,7 +2235,8 @@ int una_test_utf16_string_with_index_copy_from_utf8_stream(
 	 result,
 	 0 );
 
-	/* Test input without end-of-string character */
+	/* Test input without end-of-string character
+	 */
 
 	utf16_string_index = 0;
 
@@ -2915,7 +2919,8 @@ int una_test_utf16_string_with_index_copy_from_utf16_stream(
 	 result,
 	 0 );
 
-	/* Test input without end-of-string character */
+	/* Test input without end-of-string character
+	 */
 
 	utf16_string_index = 0;
 
@@ -3625,7 +3630,8 @@ int una_test_utf16_string_with_index_copy_from_utf32(
 	 result,
 	 0 );
 
-	/* Test input without end-of-string character */
+	/* Test input without end-of-string character
+	 */
 
 	utf16_string_index = 0;
 
@@ -4307,7 +4313,8 @@ int una_test_utf16_string_with_index_copy_from_utf32_stream(
 	 result,
 	 0 );
 
-	/* Test input without end-of-string character */
+	/* Test input without end-of-string character
+	 */
 
 	utf16_string_index = 0;
 
@@ -5127,7 +5134,8 @@ int una_test_utf16_string_with_index_copy_from_scsu_stream(
 	 result,
 	 0 );
 
-	/* Test input without end-of-string character */
+	/* Test input without end-of-string character
+	 */
 
 	utf16_string_index = 0;
 
@@ -5298,6 +5306,1355 @@ on_error:
 	return( 0 );
 }
 
+/* Tests edge cases, BOM handling, SCSU tags, and error paths for utf16 string functions
+ * Returns 1 if successful or 0 if not
+ */
+int una_test_utf16_string_edge_cases(
+     void )
+{
+	libuna_utf16_character_t out_buf[ 64 ];
+	libuna_utf16_character_t ok_str[ 2 ]          = { 'A', 0 };
+	libuna_utf16_character_t bad_str[ 2 ]         = { 0xd800, 0 };
+	uint8_t byte_ok[ 2 ]                    = { 'A', 0 };
+	uint8_t byte_bad[ 1 ]                   = { 0x81 };
+	uint8_t utf7_ok[ 2 ]                    = { 'A', 0 };
+	uint8_t utf7_bad[ 2 ]                   = { 0x80, 0 };
+	uint8_t utf8s_bom[ 5 ]                  = { 0xef, 0xbb, 0xbf, 'A', 0 };
+	uint8_t utf8s_bad[ 2 ]                  = { 0xff, 0 };
+	uint8_t utf16s_be_bom[ 6 ]              = { 0xfe, 0xff, 0x00, 'A', 0x00, 0x00 };
+	uint8_t utf16s_le_bom[ 6 ]              = { 0xff, 0xfe, 'A', 0x00, 0x00, 0x00 };
+	uint8_t utf16s_bad[ 4 ]                 = { 0x00, 0xd8, 0x41, 0x00 };
+	uint8_t utf32s_be_bom[ 12 ]             = { 0x00, 0x00, 0xfe, 0xff, 0x00, 0x00, 0x00, 'A', 0x00, 0x00, 0x00, 0x00 };
+	uint8_t utf32s_le_bom[ 12 ]             = { 0xff, 0xfe, 0x00, 0x00, 'A', 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+	uint8_t utf32s_bad[ 4 ]                 = { 0x00, 0x00, 0x11, 0x00 };
+	uint8_t scsu_nonul[ 1 ]                 = { 'A' };
+	uint8_t scsu_uqu_udx[ 10 ]              = { 0x0f, 0xf0, 0x00, 'A', 0xf1, 0x00, 0x01, 0x80, 0x00, 0x00 };
+	uint8_t scsu_t1[ 2 ]                    = { 0x0f, 0x00 };
+	uint8_t scsu_t2[ 2 ]                    = { 0x0f, 0xe8 };
+	uint8_t scsu_t3[ 3 ]                    = { 0x0f, 0xf0, 0x00 };
+	uint8_t scsu_t4[ 3 ]                    = { 0x0f, 0xf1, 0x00 };
+	uint8_t scsu_t5[ 1 ]                    = { 0x01 };
+	uint8_t scsu_t6[ 2 ]                    = { 0x0b, 0x00 };
+	uint8_t scsu_t7[ 2 ]                    = { 0x0e, 0x00 };
+	uint8_t scsu_t8[ 1 ]                    = { 0x18 };
+	uint8_t scsu_bad_uni[ 3 ]               = { 0x0e, 0xd8, 0x00 };
+	uint8_t *scsu_errs[ 9 ];
+	size_t scsu_err_sizes[ 9 ]              = { 2, 2, 3, 3, 1, 2, 2, 1, 3 };
+	libuna_utf8_character_t utf8_ok[ 2 ]    = { 'A', 0 };
+	libuna_utf8_character_t utf8_bad[ 2 ]   = { 0xff, 0 };
+	libuna_utf32_character_t utf32_ok[ 2 ]  = { 'A', 0 };
+	libuna_utf32_character_t utf32_bad[ 2 ] = { 0x00110000UL, 0 };
+
+	libuna_error_t *error                   = NULL;
+	size_t idx                              = 0;
+	size_t out_index                        = 0;
+	size_t out_size                         = 0;
+	int result                              = 0;
+
+	result = libuna_utf16_string_size_from_byte_stream(
+	          byte_bad,
+	          1,
+	          -1,
+	          &out_size,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	out_index = 0;
+
+	result = libuna_utf16_string_with_index_copy_from_byte_stream(
+	          out_buf,
+	          1,
+	          &out_index,
+	          byte_ok,
+	          2,
+	          LIBUNA_CODEPAGE_ASCII,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	out_index = 0;
+
+	result = libuna_utf16_string_with_index_copy_from_byte_stream(
+	          out_buf,
+	          64,
+	          &out_index,
+	          byte_bad,
+	          1,
+	          -1,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libuna_utf16_string_compare_with_byte_stream(
+	          ok_str,
+	          2,
+	          byte_ok,
+	          2,
+	          LIBUNA_CODEPAGE_ASCII,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 LIBUNA_COMPARE_EQUAL );
+
+	UNA_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libuna_utf16_string_compare_with_byte_stream(
+	          bad_str,
+	          2,
+	          byte_ok,
+	          2,
+	          LIBUNA_CODEPAGE_ASCII,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libuna_utf16_string_compare_with_byte_stream(
+	          ok_str,
+	          2,
+	          byte_bad,
+	          1,
+	          -1,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libuna_utf16_string_size_from_utf7_stream(
+	          utf7_bad,
+	          2,
+	          &out_size,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	out_index = 0;
+
+	result = libuna_utf16_string_with_index_copy_from_utf7_stream(
+	          out_buf,
+	          1,
+	          &out_index,
+	          utf7_ok,
+	          2,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	out_index = 0;
+
+	result = libuna_utf16_string_with_index_copy_from_utf7_stream(
+	          out_buf,
+	          64,
+	          &out_index,
+	          utf7_bad,
+	          2,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libuna_utf16_string_compare_with_utf7_stream(
+	          ok_str,
+	          2,
+	          utf7_ok,
+	          2,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 LIBUNA_COMPARE_EQUAL );
+
+	UNA_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libuna_utf16_string_compare_with_utf7_stream(
+	          bad_str,
+	          2,
+	          utf7_ok,
+	          2,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libuna_utf16_string_compare_with_utf7_stream(
+	          ok_str,
+	          2,
+	          utf7_bad,
+	          2,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libuna_utf16_string_size_from_utf8(
+	          utf8_bad,
+	          2,
+	          &out_size,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	out_index = 0;
+
+	result = libuna_utf16_string_with_index_copy_from_utf8(
+	          out_buf,
+	          1,
+	          &out_index,
+	          utf8_ok,
+	          2,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	out_index = 0;
+
+	result = libuna_utf16_string_with_index_copy_from_utf8(
+	          out_buf,
+	          64,
+	          &out_index,
+	          utf8_bad,
+	          2,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libuna_utf16_string_size_from_utf8_stream(
+	          utf8s_bom,
+	          5,
+	          &out_size,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	UNA_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	out_index = 0;
+
+	result = libuna_utf16_string_with_index_copy_from_utf8_stream(
+	          out_buf,
+	          64,
+	          &out_index,
+	          utf8s_bom,
+	          5,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	UNA_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libuna_utf16_string_compare_with_utf8_stream(
+	          ok_str,
+	          2,
+	          utf8s_bom,
+	          5,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 LIBUNA_COMPARE_EQUAL );
+
+	UNA_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libuna_utf16_string_size_from_utf8_stream(
+	          utf8s_bad,
+	          2,
+	          &out_size,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	out_index = 0;
+
+	result = libuna_utf16_string_with_index_copy_from_utf8_stream(
+	          out_buf,
+	          1,
+	          &out_index,
+	          utf8s_bom,
+	          5,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	out_index = 0;
+
+	result = libuna_utf16_string_with_index_copy_from_utf8_stream(
+	          out_buf,
+	          64,
+	          &out_index,
+	          utf8s_bad,
+	          2,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libuna_utf16_string_compare_with_utf8_stream(
+	          bad_str,
+	          2,
+	          utf8s_bom,
+	          5,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libuna_utf16_string_compare_with_utf8_stream(
+	          ok_str,
+	          2,
+	          utf8s_bad,
+	          2,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libuna_utf16_string_size_from_utf16_stream(
+	          utf16s_be_bom,
+	          6,
+	          0,
+	          &out_size,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	UNA_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	out_index = 0;
+
+	result = libuna_utf16_string_with_index_copy_from_utf16_stream(
+	          out_buf,
+	          64,
+	          &out_index,
+	          utf16s_be_bom,
+	          6,
+	          0,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	UNA_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libuna_utf16_string_compare_with_utf16_stream(
+	          ok_str,
+	          2,
+	          utf16s_be_bom,
+	          6,
+	          0,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 LIBUNA_COMPARE_EQUAL );
+
+	UNA_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libuna_utf16_string_size_from_utf16_stream(
+	          utf16s_le_bom,
+	          6,
+	          0,
+	          &out_size,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	UNA_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	out_index = 0;
+
+	result = libuna_utf16_string_with_index_copy_from_utf16_stream(
+	          out_buf,
+	          64,
+	          &out_index,
+	          utf16s_le_bom,
+	          6,
+	          0,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	UNA_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libuna_utf16_string_compare_with_utf16_stream(
+	          ok_str,
+	          2,
+	          utf16s_le_bom,
+	          6,
+	          0,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 LIBUNA_COMPARE_EQUAL );
+
+	UNA_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libuna_utf16_string_size_from_utf16_stream(
+	          utf16s_le_bom,
+	          6,
+	          0xff,
+	          &out_size,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	out_index = 0;
+
+	result = libuna_utf16_string_with_index_copy_from_utf16_stream(
+	          out_buf,
+	          64,
+	          &out_index,
+	          utf16s_le_bom,
+	          6,
+	          0xff,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	out_index = 0;
+
+	result = libuna_utf16_string_with_index_copy_from_utf16_stream(
+	          out_buf,
+	          1,
+	          &out_index,
+	          utf16s_le_bom,
+	          6,
+	          0,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libuna_utf16_string_size_from_utf16_stream(
+	          utf16s_bad,
+	          4,
+	          LIBUNA_ENDIAN_LITTLE,
+	          &out_size,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	out_index = 0;
+
+	result = libuna_utf16_string_with_index_copy_from_utf16_stream(
+	          out_buf,
+	          64,
+	          &out_index,
+	          utf16s_bad,
+	          4,
+	          LIBUNA_ENDIAN_LITTLE,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libuna_utf16_string_compare_with_utf16_stream(
+	          ok_str,
+	          2,
+	          utf16s_le_bom,
+	          6,
+	          0xff,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libuna_utf16_string_compare_with_utf16_stream(
+	          bad_str,
+	          2,
+	          utf16s_le_bom,
+	          6,
+	          0,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libuna_utf16_string_compare_with_utf16_stream(
+	          ok_str,
+	          2,
+	          utf16s_bad,
+	          4,
+	          LIBUNA_ENDIAN_LITTLE,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libuna_utf16_string_size_from_utf32(
+	          utf32_bad,
+	          2,
+	          &out_size,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	out_index = 0;
+
+	result = libuna_utf16_string_with_index_copy_from_utf32(
+	          out_buf,
+	          1,
+	          &out_index,
+	          utf32_ok,
+	          2,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	out_index = 0;
+
+	result = libuna_utf16_string_with_index_copy_from_utf32(
+	          out_buf,
+	          64,
+	          &out_index,
+	          utf32_bad,
+	          2,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libuna_utf16_string_compare_with_utf32(
+	          ok_str,
+	          2,
+	          utf32_ok,
+	          2,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 LIBUNA_COMPARE_EQUAL );
+
+	UNA_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libuna_utf16_string_compare_with_utf32(
+	          bad_str,
+	          2,
+	          utf32_ok,
+	          2,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libuna_utf16_string_compare_with_utf32(
+	          ok_str,
+	          2,
+	          utf32_bad,
+	          2,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libuna_utf16_string_size_from_utf32_stream(
+	          utf32s_be_bom,
+	          12,
+	          0,
+	          &out_size,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	UNA_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	out_index = 0;
+
+	result = libuna_utf16_string_with_index_copy_from_utf32_stream(
+	          out_buf,
+	          64,
+	          &out_index,
+	          utf32s_be_bom,
+	          12,
+	          0,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	UNA_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libuna_utf16_string_compare_with_utf32_stream(
+	          ok_str,
+	          2,
+	          utf32s_be_bom,
+	          12,
+	          0,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 LIBUNA_COMPARE_EQUAL );
+
+	UNA_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libuna_utf16_string_size_from_utf32_stream(
+	          utf32s_le_bom,
+	          12,
+	          0,
+	          &out_size,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	UNA_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	out_index = 0;
+
+	result = libuna_utf16_string_with_index_copy_from_utf32_stream(
+	          out_buf,
+	          64,
+	          &out_index,
+	          utf32s_le_bom,
+	          12,
+	          0,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	UNA_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libuna_utf16_string_compare_with_utf32_stream(
+	          ok_str,
+	          2,
+	          utf32s_le_bom,
+	          12,
+	          0,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 LIBUNA_COMPARE_EQUAL );
+
+	UNA_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libuna_utf16_string_size_from_utf32_stream(
+	          utf32s_le_bom,
+	          12,
+	          0xff,
+	          &out_size,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	out_index = 0;
+
+	result = libuna_utf16_string_with_index_copy_from_utf32_stream(
+	          out_buf,
+	          64,
+	          &out_index,
+	          utf32s_le_bom,
+	          12,
+	          0xff,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	out_index = 0;
+
+	result = libuna_utf16_string_with_index_copy_from_utf32_stream(
+	          out_buf,
+	          1,
+	          &out_index,
+	          utf32s_le_bom,
+	          12,
+	          0,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libuna_utf16_string_size_from_utf32_stream(
+	          utf32s_bad,
+	          4,
+	          LIBUNA_ENDIAN_LITTLE,
+	          &out_size,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	out_index = 0;
+
+	result = libuna_utf16_string_with_index_copy_from_utf32_stream(
+	          out_buf,
+	          64,
+	          &out_index,
+	          utf32s_bad,
+	          4,
+	          LIBUNA_ENDIAN_LITTLE,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libuna_utf16_string_compare_with_utf32_stream(
+	          ok_str,
+	          2,
+	          utf32s_le_bom,
+	          12,
+	          0xff,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libuna_utf16_string_compare_with_utf32_stream(
+	          bad_str,
+	          2,
+	          utf32s_le_bom,
+	          12,
+	          0,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libuna_utf16_string_compare_with_utf32_stream(
+	          ok_str,
+	          2,
+	          utf32s_bad,
+	          4,
+	          LIBUNA_ENDIAN_LITTLE,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libuna_utf16_string_size_from_scsu_stream(
+	          scsu_nonul,
+	          0,
+	          &out_size,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	UNA_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libuna_utf16_string_size_from_scsu_stream(
+	          scsu_nonul,
+	          1,
+	          &out_size,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	UNA_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	out_index = 0;
+
+	result = libuna_utf16_string_with_index_copy_from_scsu_stream(
+	          out_buf,
+	          64,
+	          &out_index,
+	          scsu_nonul,
+	          1,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	UNA_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	out_index = 0;
+
+	result = libuna_utf16_string_with_index_copy_from_scsu_stream(
+	          out_buf,
+	          1,
+	          &out_index,
+	          scsu_nonul,
+	          1,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libuna_utf16_string_size_from_scsu_stream(
+	          scsu_uqu_udx,
+	          9,
+	          &out_size,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	UNA_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	out_index = 0;
+
+	result = libuna_utf16_string_with_index_copy_from_scsu_stream(
+	          out_buf,
+	          64,
+	          &out_index,
+	          scsu_uqu_udx,
+	          9,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	UNA_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	out_index = 0;
+
+	result = libuna_utf16_string_with_index_copy_from_scsu_stream(
+	          out_buf,
+	          1,
+	          &out_index,
+	          scsu_uqu_udx,
+	          9,
+	          &error );
+
+	UNA_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	UNA_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	scsu_errs[ 0 ] = scsu_t1;
+	scsu_errs[ 1 ] = scsu_t2;
+	scsu_errs[ 2 ] = scsu_t3;
+	scsu_errs[ 3 ] = scsu_t4;
+	scsu_errs[ 4 ] = scsu_t5;
+	scsu_errs[ 5 ] = scsu_t6;
+	scsu_errs[ 6 ] = scsu_t7;
+	scsu_errs[ 7 ] = scsu_t8;
+	scsu_errs[ 8 ] = scsu_bad_uni;
+
+	for( idx = 0;
+	     idx < 9;
+	     idx++ )
+	{
+		result = libuna_utf16_string_size_from_scsu_stream(
+		          scsu_errs[ idx ],
+		          scsu_err_sizes[ idx ],
+		          &out_size,
+		          &error );
+
+		UNA_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		UNA_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+
+		out_index = 0;
+
+		result = libuna_utf16_string_with_index_copy_from_scsu_stream(
+		          out_buf,
+		          64,
+		          &out_index,
+		          scsu_errs[ idx ],
+		          scsu_err_sizes[ idx ],
+		          &error );
+
+		UNA_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		UNA_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
 /* The main program
  */
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
@@ -5432,6 +6789,10 @@ int main(
 	UNA_TEST_RUN(
 	 "libuna_utf16_string_with_index_copy_from_scsu_stream",
 	 una_test_utf16_string_with_index_copy_from_scsu_stream );
+
+	UNA_TEST_RUN(
+	 "libuna_utf16_string_edge_cases",
+	 una_test_utf16_string_edge_cases );
 
 	return( EXIT_SUCCESS );
 
