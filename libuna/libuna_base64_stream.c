@@ -91,7 +91,7 @@ int libuna_base64_character_copy_to_sixtet(
 	{
 		return( 0 );
 	}
-	/* A-Z is not a continous range on an EBCDIC based system
+	/* A-Z is not a continuous range on an EBCDIC based system
 	 * it consists of the ranges: A-I, J-R, S-Z
 	 */
 	if( ( base64_character >= (uint32_t) 'A' )
@@ -109,7 +109,7 @@ int libuna_base64_character_copy_to_sixtet(
 	{
 		safe_base64_sixtet = base64_character - (uint32_t) 'S' + 18;
 	}
-	/* a-z is not a continous range on an EBCDIC based system
+	/* a-z is not a continuous range on an EBCDIC based system
 	 * it consists of the ranges: a-i, j-r, s-z
 	 */
 	else if( ( base64_character >= (uint32_t) 'a' )
@@ -1748,7 +1748,7 @@ int libuna_base64_stream_size_to_byte_stream(
 		}
 		if( strip_mode == LIBUNA_STRIP_MODE_NON_WHITESPACE )
 		{
-			/* A-Z is not a continous range on an EBCDIC based system
+			/* A-Z is not a continuous range on an EBCDIC based system
 			 * it consists of the ranges: A-I, J-R, S-Z
 			 */
 			if( ( base64_character1 >= (uint32_t) 'A' )
@@ -1766,7 +1766,7 @@ int libuna_base64_stream_size_to_byte_stream(
 			{
 				number_of_characters++;
 			}
-			/* a-z is not a continous range on an EBCDIC based system
+			/* a-z is not a continuous range on an EBCDIC based system
 			 * it consists of the ranges: a-i, j-r, s-z
 			 */
 			else if( ( base64_character1 >= (uint32_t) 'a' )

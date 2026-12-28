@@ -3433,7 +3433,7 @@ int libuna_unicode_character_copy_to_utf7_stream(
 
 		return( -1 );
 	}
-	/* A-Z is not a continous range on an EBCDIC based system
+	/* A-Z is not a continuous range on an EBCDIC based system
 	 * it consists of the ranges: A-I, J-R, S-Z
 	 */
 	if( ( unicode_character >= 0x41 )
@@ -3451,7 +3451,7 @@ int libuna_unicode_character_copy_to_utf7_stream(
 	{
 		unicode_character = ( unicode_character - 0x53 ) + (libuna_unicode_character_t) 'S';
 	}
-	/* a-z is not a continous range on an EBCDIC based system
+	/* a-z is not a continuous range on an EBCDIC based system
 	 * it consists of the ranges: a-i, j-r, s-z
 	 */
 	else if( ( unicode_character >= 0x61 )
@@ -3530,7 +3530,7 @@ int libuna_unicode_character_copy_to_utf7_stream(
 	}
 	else
 	{
-		/* Escape the base64 encoded chracters with a +
+		/* Escape the base64 encoded characters with a +
 		 */
 		if( ( safe_utf7_stream_base64_data & LIBUNA_UTF7_IS_BASE64_ENCODED ) == 0 )
 		{

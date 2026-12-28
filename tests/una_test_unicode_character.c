@@ -4539,7 +4539,7 @@ int una_test_unicode_character_copy_to_utf16_stream(
 
 	uint8_t expected_utf16_stream1[ 4 ] = { 0, 'A', 0, 0 };
 	uint8_t expected_utf16_stream2[ 4 ] = { 'A', 0, 0, 0 };
-	uint8_t expexted_utf16_stream3[ 6 ] = { 0x3e, 0xd8, 0xea, 0xdd, 0, 0 };
+	uint8_t expected_utf16_stream3[ 6 ] = { 0x3e, 0xd8, 0xea, 0xdd, 0, 0 };
 
 	libuna_error_t *error               = NULL;
 	size_t utf16_stream_index           = 0;
@@ -4640,7 +4640,7 @@ int una_test_unicode_character_copy_to_utf16_stream(
 	 error );
 
 	result = memory_compare(
-	          expexted_utf16_stream3,
+	          expected_utf16_stream3,
 	          utf16_stream,
 	          4 );
 
