@@ -1,7 +1,7 @@
 /*
  * Library base32 stream functions test program
  *
- * Copyright (C) 2008-2026, Joachim Metz <joachim.metz@gmail.com>
+ * Copyright (C) 2008-2027, Joachim Metz <joachim.metz@gmail.com>
  *
  * Refer to AUTHORS for acknowledgements.
  *
@@ -90,6 +90,8 @@ char *una_test_base32_stream_byte_stream_long = \
 	"The test of success is not what you do when you are on top. " \
 	"Success is how high you bounce when you hit bottom.\n";
 
+/* typos:disable */
+
 char *una_test_base32_stream_upper_case_base32_stream_long = \
 	"KRUGKIDUMVZXIIDPMYQHG5LDMNSXG4ZANFZSA3TPOQQHO2DBOQQHS33VEBSG6IDX" \
 	"NBSW4IDZN52SAYLSMUQG63RAORXXALRAKN2WGY3FONZSA2LTEBUG65ZANBUWO2BA" \
@@ -104,6 +106,8 @@ char *una_test_base32_stream_upper_case_base32_stream_limit64_with_whitespace = 
 	"\tKRUGKIDUMVZXIIDPMYQHG5LDMNSXG4ZANFZSA3TPOQQHO2DBOQQHS33VEBSG6IDX\r\n" \
 	"\tNBSW4IDZN52SAYLSMUQG63RAORXXALRAKN2WGY3FONZSA2LTEBUG65ZANBUWO2BA\r\n" \
 	"\tPFXXKIDCN52W4Y3FEB3WQZLOEB4W65JANBUXIIDCN52HI33NFYFA====\r\n";
+
+/* typos:enable */
 
 #if defined( __GNUC__ ) && !defined( LIBUNA_DLL_IMPORT )
 

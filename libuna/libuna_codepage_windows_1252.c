@@ -1,7 +1,7 @@
 /*
  * Windows 1252 codepage (Western European/Latin 1) functions
  *
- * Copyright (C) 2008-2026, Joachim Metz <joachim.metz@gmail.com>
+ * Copyright (C) 2008-2027, Joachim Metz <joachim.metz@gmail.com>
  *
  * Refer to AUTHORS for acknowledgements.
  *
