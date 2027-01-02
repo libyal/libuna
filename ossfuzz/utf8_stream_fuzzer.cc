@@ -261,6 +261,114 @@ static void fuzzer_utf8_string_from_utf8_stream(
 	}
 }
 
+static void fuzzer_utf8_stream_from_utf8_string(
+      const uint8_t *data,
+      size_t size )
+{
+	uint8_t *utf8_stream    = NULL;
+	size_t utf8_stream_size = 0;
+	int result              = 0;
+
+	result = libuna_utf8_stream_size_from_utf8(
+	          data,
+	          size,
+	          &utf8_stream_size,
+	          NULL );
+
+	if( ( result == 1 )
+	 && ( utf8_stream_size > 0 )
+	 && ( utf8_stream_size < max_string_size ) )
+	{
+		utf8_stream = (uint8_t *) malloc( utf8_stream_size );
+
+		if( utf8_stream != NULL )
+		{
+			libuna_utf8_stream_copy_from_utf8(
+			 utf8_stream,
+			 utf8_stream_size,
+			 data,
+			 size,
+			 NULL );
+
+			free( utf8_stream );
+
+			utf8_stream = NULL;
+		}
+	}
+}
+
+static void fuzzer_utf8_stream_from_utf16_string(
+      const uint8_t *data,
+      size_t size )
+{
+	uint8_t *utf8_stream    = NULL;
+	size_t utf8_stream_size = 0;
+	int result              = 0;
+
+	result = libuna_utf8_stream_size_from_utf16(
+	          (const libuna_utf16_character_t *) data,
+	          size / 2,
+	          &utf8_stream_size,
+	          NULL );
+
+	if( ( result == 1 )
+	 && ( utf8_stream_size > 0 )
+	 && ( utf8_stream_size < max_string_size ) )
+	{
+		utf8_stream = (uint8_t *) malloc( utf8_stream_size );
+
+		if( utf8_stream != NULL )
+		{
+			libuna_utf8_stream_copy_from_utf16(
+			 utf8_stream,
+			 utf8_stream_size,
+			 (const libuna_utf16_character_t *) data,
+			 size / 2,
+			 NULL );
+
+			free( utf8_stream );
+
+			utf8_stream = NULL;
+		}
+	}
+}
+
+static void fuzzer_utf8_stream_from_utf32_string(
+      const uint8_t *data,
+      size_t size )
+{
+	uint8_t *utf8_stream    = NULL;
+	size_t utf8_stream_size = 0;
+	int result              = 0;
+
+	result = libuna_utf8_stream_size_from_utf32(
+	          (const libuna_utf32_character_t *) data,
+	          size / 4,
+	          &utf8_stream_size,
+	          NULL );
+
+	if( ( result == 1 )
+	 && ( utf8_stream_size > 0 )
+	 && ( utf8_stream_size < max_string_size ) )
+	{
+		utf8_stream = (uint8_t *) malloc( utf8_stream_size );
+
+		if( utf8_stream != NULL )
+		{
+			libuna_utf8_stream_copy_from_utf32(
+			 utf8_stream,
+			 utf8_stream_size,
+			 (const libuna_utf32_character_t *) data,
+			 size / 4,
+			 NULL );
+
+			free( utf8_stream );
+
+			utf8_stream = NULL;
+		}
+	}
+}
+
 int LLVMFuzzerTestOneInput(
      const uint8_t *data,
      size_t size )
@@ -270,6 +378,18 @@ int LLVMFuzzerTestOneInput(
 	 size );
 
 	fuzzer_utf8_string_from_utf8_stream(
+	 data,
+	 size );
+
+	fuzzer_utf8_stream_from_utf8_string(
+	 data,
+	 size );
+
+	fuzzer_utf8_stream_from_utf16_string(
+	 data,
+	 size );
+
+	fuzzer_utf8_stream_from_utf32_string(
 	 data,
 	 size );
 

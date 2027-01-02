@@ -242,6 +242,58 @@ static void fuzzer_utf16_stream_from_utf8_string(
 			}
 		}
 	}
+	/* Treat the input as UTF-16 and UTF-32 source strings as well
+	 */
+	if( libuna_utf16_stream_size_from_utf16(
+	     (const libuna_utf16_character_t *) data,
+	     size / 2,
+	     &utf16_stream_size,
+	     NULL ) == 1
+	 && ( utf16_stream_size > 0 )
+	 && ( utf16_stream_size < max_string_size ) )
+	{
+		utf16_stream = (uint8_t *) malloc( utf16_stream_size );
+
+		if( utf16_stream != NULL )
+		{
+			libuna_utf16_stream_copy_from_utf16(
+			 utf16_stream,
+			 utf16_stream_size,
+			 LIBUNA_ENDIAN_BIG,
+			 (const libuna_utf16_character_t *) data,
+			 size / 2,
+			 NULL );
+
+			free( utf16_stream );
+
+			utf16_stream = NULL;
+		}
+	}
+	if( libuna_utf16_stream_size_from_utf32(
+	     (const libuna_utf32_character_t *) data,
+	     size / 4,
+	     &utf32_stream_size,
+	     NULL ) == 1
+	 && ( utf32_stream_size > 0 )
+	 && ( utf32_stream_size < max_string_size ) )
+	{
+		utf32_stream = (uint8_t *) malloc( utf32_stream_size );
+
+		if( utf32_stream != NULL )
+		{
+			libuna_utf16_stream_copy_from_utf32(
+			 utf32_stream,
+			 utf32_stream_size,
+			 LIBUNA_ENDIAN_BIG,
+			 (const libuna_utf32_character_t *) data,
+			 size / 4,
+			 NULL );
+
+			free( utf32_stream );
+
+			utf32_stream = NULL;
+		}
+	}
 }
 
 int LLVMFuzzerTestOneInput(
